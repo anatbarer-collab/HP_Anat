@@ -1,0 +1,3803 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ZoomInfo — The Intelligence Layer for Your GTM Motion</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Figtree:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      :root {
+        --zi-red: #ea1b15;
+        --zi-dark: #010d39;
+        --zi-navy: #202b52;
+        --zi-grey: #f8f9ff;
+        --zi-blue: #ebf4ff;
+        --zi-muted: #3f486b;
+        --zi-border: #c4cad8;
+        --font: 'Figtree', -apple-system, sans-serif;
+        --max: 1280px;
+      }
+
+      html,
+      body {
+        font-family: var(--font);
+        background: #fff;
+        color: var(--zi-navy);
+        line-height: 1.5;
+      }
+
+      /* ─── UTILITIES ─────────────────────────────────── */
+      .container {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+      .btn-solid {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: var(--zi-red);
+        color: #fff;
+        border: none;
+        font-family: var(--font);
+        font-size: 16px;
+        font-weight: 600;
+        padding: 10px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        text-decoration: none;
+        min-height: 40px;
+      }
+      .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: transparent;
+        color: var(--zi-red);
+        border: 1.5px solid var(--zi-red);
+        font-family: var(--font);
+        font-size: 16px;
+        font-weight: 600;
+        padding: 10px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        text-decoration: none;
+        min-height: 40px;
+      }
+      .btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: transparent;
+        color: var(--zi-dark);
+        border: none;
+        font-family: var(--font);
+        font-size: 16px;
+        font-weight: 500;
+        padding: 10px 0;
+        cursor: pointer;
+        text-decoration: none;
+      }
+      .btn-ghost-light {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background: transparent;
+        color: rgba(255, 255, 255, 0.85);
+        border: 1.5px solid rgba(255, 255, 255, 0.3);
+        font-family: var(--font);
+        font-size: 16px;
+        font-weight: 500;
+        padding: 10px 20px;
+        border-radius: 6px;
+        cursor: pointer;
+        text-decoration: none;
+        min-height: 40px;
+      }
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        color: var(--zi-red);
+        border: 1px solid rgba(234, 27, 21, 0.3);
+        background: rgba(234, 27, 21, 0.06);
+        padding: 4px 12px;
+        border-radius: 20px;
+      }
+
+      /* ─── NAV ────────────────────────────────────────── */
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--zi-border);
+      }
+      .nav-inner {
+        max-width: 1440px;
+        margin: 0 auto;
+        height: 73px;
+        padding: 0 24px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .nav-left {
+        display: flex;
+        align-items: center;
+        gap: 56px;
+      }
+      .nav-logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        text-decoration: none;
+      }
+      .nav-logo-text {
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--zi-dark);
+        letter-spacing: -0.3px;
+      }
+      .nav-links {
+        display: flex;
+        gap: 28px;
+        list-style: none;
+      }
+      .nav-links a {
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--zi-dark);
+        text-decoration: none;
+        display: flex;
+        align-items: center;
+        gap: 4px;
+      }
+      .nav-links a:hover {
+        color: var(--zi-red);
+      }
+      .nav-right {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .nav-right .btn-solid {
+        font-size: 14px;
+        padding: 8px 16px;
+      }
+      .nav-right .btn-outline {
+        font-size: 14px;
+        padding: 8px 16px;
+      }
+      .nav-right .btn-ghost {
+        font-size: 14px;
+      }
+
+      /* ─── HERO ────────────────────────────────────────── */
+      .hero-wrap {
+        background: linear-gradient(235deg, var(--zi-grey) 0%, var(--zi-blue) 100%);
+        border-radius: 24px;
+        margin: 16px 24px 0;
+        overflow: visible;
+        position: relative;
+      }
+
+      /* decorative background rings */
+      .hero-wrap::before {
+        content: '';
+        position: absolute;
+        right: -120px;
+        top: -80px;
+        width: 700px;
+        height: 700px;
+        border-radius: 50%;
+        border: 1px solid rgba(32, 43, 82, 0.07);
+        pointer-events: none;
+      }
+      .hero-wrap::after {
+        content: '';
+        position: absolute;
+        right: -200px;
+        top: -160px;
+        width: 960px;
+        height: 960px;
+        border-radius: 50%;
+        border: 1px solid rgba(32, 43, 82, 0.05);
+        pointer-events: none;
+      }
+
+      .hero-inner {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 64px 32px 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 40px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .hero-text {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 24px;
+        max-width: 800px;
+      }
+      .hero-headline {
+        font-size: 62px;
+        font-weight: 300;
+        line-height: 1.08;
+        letter-spacing: -1.5px;
+        color: var(--zi-dark);
+      }
+      .hero-headline strong {
+        font-weight: 600;
+      }
+      .hero-sub {
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 1.6;
+        color: var(--zi-muted);
+        max-width: 720px;
+        text-align: center;
+      }
+      .hero-ctas {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .hero-proof {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-top: 4px;
+      }
+      .avatar-stack {
+        display: flex;
+      }
+      .avatar {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        border: 2px solid #fff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: 700;
+        color: #fff;
+        margin-left: -8px;
+      }
+      .avatar:first-child {
+        margin-left: 0;
+      }
+      .proof-text {
+        font-size: 14px;
+        font-weight: 500;
+        color: var(--zi-muted);
+      }
+      .proof-text strong {
+        color: var(--zi-dark);
+      }
+
+      /* ─── HERO VISUAL (stacked chips) ─────────────────── */
+      .hero-visual {
+        position: relative;
+        height: 440px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+
+      /* ─── STAT BAR (below hero) ───────────────────────── */
+      .stat-bar {
+        background: var(--zi-dark);
+        padding: 20px 32px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0;
+        margin-top: 64px;
+      }
+      .stat-item {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 0 40px;
+        border-right: 1px solid rgba(255, 255, 255, 0.15);
+      }
+      .stat-item:last-child {
+        border-right: none;
+      }
+      .stat-number {
+        font-size: 22px;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: -0.5px;
+      }
+      .stat-label {
+        font-size: 14px;
+        font-weight: 400;
+        color: rgba(255, 255, 255, 0.65);
+      }
+
+      /* ─── PILLARS ─────────────────────────────────────── */
+      .pillars {
+        padding: 80px 0;
+      }
+      .pillars-inner {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 80px;
+      }
+      .pillars-header {
+        text-align: center;
+      }
+      .section-label {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--zi-red);
+        margin-bottom: 16px;
+      }
+      .section-h2 {
+        font-size: 44px;
+        font-weight: 300;
+        letter-spacing: -1px;
+        color: var(--zi-dark);
+        line-height: 1.1;
+      }
+      .section-h2 strong {
+        font-weight: 600;
+      }
+
+      .pillar-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+        align-items: center;
+      }
+      .pillar-row.reverse {
+        direction: rtl;
+      }
+      .pillar-row.reverse > * {
+        direction: ltr;
+      }
+
+      .pillar-text {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .pillar-eyebrow {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: var(--zi-red);
+      }
+      .pillar-h2 {
+        font-size: 40px;
+        font-weight: 300;
+        letter-spacing: -0.8px;
+        color: var(--zi-dark);
+        line-height: 1.1;
+      }
+      .pillar-h2 strong {
+        font-weight: 600;
+      }
+      .pillar-body {
+        font-size: 17px;
+        line-height: 1.7;
+        color: var(--zi-muted);
+      }
+      .pillar-bullets {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .pillar-bullets li {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 15px;
+        color: var(--zi-navy);
+        font-weight: 500;
+      }
+      .pillar-bullets li::before {
+        content: '';
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--zi-red);
+        flex-shrink: 0;
+      }
+      .pillar-cta {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--zi-red);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .pillar-cta:hover {
+        gap: 10px;
+      }
+
+      /* chip image containers for pillars */
+      .pillar-visual {
+        border-radius: 20px;
+        overflow: hidden;
+        background: linear-gradient(145deg, #f0f2fa 0%, #e2e8f5 100%);
+        aspect-ratio: 4/3;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .pillar-chip-wrap {
+        width: 85%;
+        height: 85%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+
+      /* single large chip for pillar visuals */
+      .big-chip {
+        width: 220px;
+        height: 220px;
+        border-radius: 24px;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 20px;
+        padding: 24px;
+        transform: rotate(-15deg) skewX(15deg) scaleY(0.88);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.25), 0 4px 12px rgba(0, 0, 0, 0.15);
+      }
+      .big-chip-red {
+        background: linear-gradient(135deg, #ff4444 0%, #cc1010 50%, #8b0000 100%);
+      }
+      .big-chip-purple {
+        background: linear-gradient(135deg, #9b59b6 0%, #6c3483 50%, #4a235a 100%);
+      }
+      .big-chip-blue {
+        background: linear-gradient(135deg, #4fc3f7 0%, #0288d1 50%, #01579b 100%);
+      }
+      .big-chip svg {
+        width: 44px;
+        height: 44px;
+        opacity: 0.9;
+        filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+      }
+
+      /* glow under big chip */
+      .big-chip-glow {
+        position: absolute;
+        bottom: 20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 200px;
+        height: 40px;
+        filter: blur(24px);
+        border-radius: 50%;
+      }
+      .glow-red {
+        background: rgba(234, 27, 21, 0.4);
+      }
+      .glow-purple {
+        background: rgba(107, 39, 130, 0.4);
+      }
+      .glow-blue {
+        background: rgba(2, 136, 209, 0.4);
+      }
+
+      /* ─── PRODUCT TABS (Pillar 3) ─────────────────────── */
+      /* ─── INTEGRATION HUB ────────────────────────────── */
+      .integration {
+        padding: 80px 0;
+        border-top: 1px solid var(--zi-border);
+      }
+      .integration-inner {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        align-items: center;
+      }
+      .integration-header {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-width: 600px;
+      }
+      .integration-sub {
+        font-size: 17px;
+        color: var(--zi-muted);
+      }
+
+      .filter-tabs {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .filter-btn {
+        background: #fff;
+        border: 1.5px solid var(--zi-border);
+        font-family: var(--font);
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--zi-muted);
+        padding: 8px 20px;
+        border-radius: 20px;
+        cursor: pointer;
+        transition: all 0.15s;
+      }
+      .filter-btn.active,
+      .filter-btn:hover {
+        background: var(--zi-dark);
+        color: #fff;
+        border-color: var(--zi-dark);
+      }
+
+      .logo-grid {
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 12px;
+        width: 100%;
+      }
+      .logo-card {
+        border: 1.5px solid var(--zi-border);
+        border-radius: 12px;
+        padding: 20px 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        background: #fff;
+        transition: box-shadow 0.15s, border-color 0.15s;
+      }
+      .logo-card:hover {
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
+        border-color: #a0aacf;
+      }
+      .logo-card.hidden {
+        display: none;
+      }
+      .logo-card-ph {
+        width: 80px;
+        height: 28px;
+        background: #d0d5e8;
+        border-radius: 4px;
+      }
+      .logo-card-name {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--zi-navy);
+      }
+      .logo-card-cat {
+        font-size: 11px;
+        color: var(--zi-muted);
+      }
+
+      .integration-cta {
+        font-size: 15px;
+        font-weight: 600;
+        color: var(--zi-red);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      /* ─── PERSONA BLADE ─────────────────────────────────── */
+      .persona-blade {
+        background: var(--zi-dark);
+        padding: 80px 0;
+        position: relative;
+        overflow: hidden;
+      }
+      /* decorative circles (matches Figma bg-elements) */
+      .persona-blade::before {
+        content: '';
+        position: absolute;
+        right: -200px;
+        top: -150px;
+        width: 700px;
+        height: 700px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.06);
+        pointer-events: none;
+      }
+      .persona-blade::after {
+        content: '';
+        position: absolute;
+        right: -350px;
+        top: -300px;
+        width: 1100px;
+        height: 1100px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 255, 255, 0.04);
+        pointer-events: none;
+      }
+      .persona-inner {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        position: relative;
+        z-index: 1;
+      }
+      .persona-header {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .persona-h2 {
+        font-size: 44px;
+        font-weight: 300;
+        letter-spacing: -1px;
+        color: #fff;
+        line-height: 1.1;
+      }
+      .persona-h2 strong {
+        font-weight: 600;
+      }
+
+      .persona-tabs-nav {
+        display: flex;
+        gap: 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+      }
+      .persona-tab-btn {
+        background: none;
+        border: none;
+        border-bottom: 2px solid transparent;
+        margin-bottom: -1px;
+        font-family: var(--font);
+        font-size: 15px;
+        font-weight: 600;
+        color: rgba(255, 255, 255, 0.5);
+        padding: 12px 28px;
+        cursor: pointer;
+        transition: color 0.15s, border-color 0.15s;
+      }
+      .persona-tab-btn.active {
+        color: #fff;
+        border-bottom-color: var(--zi-red);
+      }
+      .persona-tab-btn:hover:not(.active) {
+        color: rgba(255, 255, 255, 0.8);
+      }
+
+      .persona-panels {
+        position: relative;
+      }
+      .persona-panel {
+        display: none;
+      }
+      .persona-panel.active {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 64px;
+        align-items: center;
+      }
+      .persona-panel-text {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+      }
+      .persona-eyebrow {
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        color: rgba(234, 27, 21, 0.85);
+      }
+      .persona-h3 {
+        font-size: 36px;
+        font-weight: 300;
+        letter-spacing: -0.5px;
+        color: #fff;
+        line-height: 1.15;
+      }
+      .persona-h3 strong {
+        font-weight: 600;
+      }
+      .persona-body {
+        font-size: 17px;
+        line-height: 1.7;
+        color: rgba(255, 255, 255, 0.7);
+      }
+      .persona-cta {
+        font-size: 15px;
+        font-weight: 600;
+        color: #fff;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        padding: 10px 20px;
+        border-radius: 6px;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .persona-cta:hover {
+        background: rgba(255, 255, 255, 0.18);
+      }
+
+      .persona-stat-card {
+        margin-top: 8px;
+        background: rgba(255, 255, 255, 0.06);
+        border: 1px solid rgba(255, 255, 255, 0.12);
+        border-radius: 16px;
+        padding: 20px 24px;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+      .stat-big {
+        font-size: 40px;
+        font-weight: 700;
+        color: #fff;
+        letter-spacing: -1px;
+      }
+      .stat-desc {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.6);
+        line-height: 1.4;
+      }
+
+      /* crosshatch dark variant */
+      .crosshatch-dark {
+        border-radius: 16px;
+        aspect-ratio: 4/3;
+        background-color: rgba(255, 255, 255, 0.04);
+        background-image: repeating-linear-gradient(
+          45deg,
+          rgba(255, 255, 255, 0.04) 0px,
+          rgba(255, 255, 255, 0.04) 1px,
+          transparent 1px,
+          transparent 12px
+        );
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: rgba(255, 255, 255, 0.2);
+        font-size: 13px;
+        font-weight: 500;
+      }
+
+      /* ─── VIDEO HUB ─────────────────────────────────────── */
+      .video-band {
+        background: var(--zi-dark);
+        padding: 20px 32px;
+        text-align: center;
+      }
+      .video-band p {
+        font-size: 16px;
+        font-weight: 500;
+        color: rgba(255, 255, 255, 0.85);
+        letter-spacing: 0.2px;
+      }
+
+      .video-hub {
+        padding: 72px 0;
+        border-top: 1px solid var(--zi-border);
+      }
+      .video-hub-inner {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+      }
+      .video-hub-header {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .video-hub-sub {
+        font-size: 17px;
+        color: var(--zi-muted);
+        max-width: 540px;
+        margin: 0 auto;
+        text-align: center;
+      }
+
+      .video-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+      }
+      .video-card {
+        border: 1.5px solid var(--zi-border);
+        border-radius: 16px;
+        overflow: hidden;
+        background: #fff;
+        transition: box-shadow 0.15s;
+        cursor: pointer;
+      }
+      .video-card:hover {
+        box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+      }
+      .video-thumb {
+        aspect-ratio: 16/9;
+        background-color: #e0e4f2;
+        background-image: repeating-linear-gradient(
+          45deg,
+          rgba(32, 43, 82, 0.07) 0px,
+          rgba(32, 43, 82, 0.07) 1px,
+          transparent 1px,
+          transparent 12px
+        );
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+      }
+      .play-btn {
+        width: 52px;
+        height: 52px;
+        background: rgba(234, 27, 21, 0.9);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        backdrop-filter: blur(4px);
+      }
+      .video-info {
+        padding: 16px 20px;
+      }
+      .video-tag {
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        color: var(--zi-red);
+        margin-bottom: 6px;
+      }
+      .video-title {
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--zi-dark);
+      }
+
+      /* ─── TRUST & RECOGNITION ───────────────────────────── */
+      .trust {
+        padding: 72px 0;
+        background: var(--zi-grey);
+      }
+      .trust-inner {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+        align-items: center;
+      }
+      .trust-header {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        max-width: 600px;
+      }
+      .trust-sub {
+        font-size: 17px;
+        color: var(--zi-muted);
+      }
+      .trust-badges {
+        display: flex;
+        gap: 16px;
+        flex-wrap: wrap;
+        justify-content: center;
+      }
+      .trust-badge {
+        background: #fff;
+        border: 1.5px solid var(--zi-border);
+        border-radius: 12px;
+        padding: 20px 28px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 8px;
+        min-width: 130px;
+      }
+      .badge-icon {
+        width: 40px;
+        height: 40px;
+        background: var(--zi-dark);
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .badge-name {
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--zi-navy);
+        text-align: center;
+      }
+      .badge-sub {
+        font-size: 11px;
+        color: var(--zi-muted);
+        text-align: center;
+      }
+
+      /* ─── TESTIMONIALS ──────────────────────────────────── */
+      .testimonials {
+        padding: 72px 0;
+      }
+      .testimonials-inner {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 40px;
+      }
+      .testimonials-header {
+        text-align: center;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .testimonials-carousel {
+        display: flex;
+        gap: 20px;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        scroll-snap-type: x mandatory;
+        scrollbar-width: thin;
+      }
+      .testimonials-carousel::-webkit-scrollbar {
+        height: 4px;
+      }
+      .testimonials-carousel::-webkit-scrollbar-track {
+        background: var(--zi-grey);
+        border-radius: 2px;
+      }
+      .testimonials-carousel::-webkit-scrollbar-thumb {
+        background: var(--zi-border);
+        border-radius: 2px;
+      }
+
+      .testimonial-card {
+        flex: 0 0 360px;
+        border: 1.5px solid var(--zi-border);
+        border-radius: 16px;
+        padding: 28px;
+        background: #fff;
+        scroll-snap-align: start;
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .testimonial-logo {
+        width: 80px;
+        height: 24px;
+        background: #d0d5e8;
+        border-radius: 3px;
+      }
+      .testimonial-stat {
+        font-size: 48px;
+        font-weight: 700;
+        color: var(--zi-dark);
+        letter-spacing: -2px;
+        line-height: 1;
+      }
+      .testimonial-metric {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--zi-muted);
+      }
+      .testimonial-quote {
+        font-size: 15px;
+        line-height: 1.6;
+        color: var(--zi-navy);
+        flex: 1;
+      }
+      .testimonial-attr {
+        display: flex;
+        flex-direction: column;
+        gap: 2px;
+        border-top: 1px solid var(--zi-border);
+        padding-top: 16px;
+      }
+      .attr-name {
+        font-size: 14px;
+        font-weight: 600;
+        color: var(--zi-dark);
+      }
+      .attr-title {
+        font-size: 13px;
+        color: var(--zi-muted);
+      }
+
+      /* ─── FOOTER ─────────────────────────────────────────── */
+      .footer {
+        background: var(--zi-dark);
+        padding: 64px 0 32px;
+      }
+      .footer-inner {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 32px;
+        display: flex;
+        flex-direction: column;
+        gap: 48px;
+      }
+      .footer-top {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1fr 1fr 1fr;
+        gap: 40px;
+      }
+      .footer-brand {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+      .footer-logo {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .footer-logo-text {
+        font-size: 18px;
+        font-weight: 700;
+        color: #fff;
+      }
+      .footer-tagline {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.5);
+        line-height: 1.5;
+        max-width: 220px;
+      }
+      .footer-col-title {
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.5);
+        margin-bottom: 16px;
+      }
+      .footer-links {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .footer-links a {
+        font-size: 14px;
+        color: rgba(255, 255, 255, 0.7);
+        text-decoration: none;
+      }
+      .footer-links a:hover {
+        color: #fff;
+      }
+      .footer-bottom {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding-top: 24px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .footer-legal {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.4);
+      }
+      .footer-legal-links {
+        display: flex;
+        gap: 20px;
+      }
+      .footer-legal-links a {
+        font-size: 13px;
+        color: rgba(255, 255, 255, 0.4);
+        text-decoration: none;
+      }
+      .footer-legal-links a:hover {
+        color: rgba(255, 255, 255, 0.7);
+      }
+
+      /* ─── LOGO STRIP ──────────────────────────────────── */
+      .logo-strip {
+        padding: 48px 0 16px;
+        border-bottom: 1px solid var(--zi-border);
+      }
+      .logo-strip-inner {
+        max-width: var(--max);
+        margin: 0 auto;
+        padding: 0 32px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 28px;
+      }
+      .logo-strip-title {
+        font-size: 15px;
+        font-weight: 500;
+        color: var(--zi-muted);
+        text-align: center;
+      }
+      .logo-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 8px 40px;
+        width: 100%;
+      }
+      .logo-ph {
+        height: 28px;
+        background: #d0d5e8;
+        border-radius: 4px;
+        opacity: 0.7;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ═══ NAV ═════════════════════════════════════════ -->
+    <nav class="nav">
+      <div class="nav-inner">
+        <div class="nav-left">
+          <a class="nav-logo" href="#">
+            <svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <rect width="32" height="32" rx="6" fill="#EA1B15" />
+              <path
+                d="M8.5 10h15l-9.5 12h9.5"
+                stroke="#fff"
+                stroke-width="2.2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+            <span class="nav-logo-text">zoominfo</span>
+          </a>
+          <ul class="nav-links">
+            <li>
+              <a href="#"
+                >Products
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path
+                    d="M2 4l4 4 4-4"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </li>
+            <li>
+              <a href="#"
+                >Solutions
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path
+                    d="M2 4l4 4 4-4"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </li>
+            <li>
+              <a href="#"
+                >Resources
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+                  <path
+                    d="M2 4l4 4 4-4"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  /></svg
+              ></a>
+            </li>
+            <li><a href="#">Enterprise</a></li>
+            <li><a href="#">Pricing</a></li>
+          </ul>
+        </div>
+        <div class="nav-right">
+          <a class="btn-ghost" href="#">Log In</a>
+          <a class="btn-outline" href="#">Contact Sales</a>
+          <a class="btn-solid" href="#">Free Trial</a>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ═══ HERO ══════════════════════════════════════════ -->
+    <div class="hero-wrap">
+      <div class="hero-inner">
+        <!-- Text column -->
+        <div class="hero-text">
+          <span class="eyebrow">GTM Intelligence Platform</span>
+          <h1 class="hero-headline">The intelligence layer for your<br /><strong>GTM motion.</strong></h1>
+          <p class="hero-sub">
+            AI provides reasoning. ZoomInfo provides context. Context allows systems to interpret signals and trigger
+            the right actions.
+          </p>
+          <div class="hero-ctas">
+            <a class="btn-solid" href="#">Free Trial</a>
+            <a class="btn-ghost" href="#">See how it works →</a>
+          </div>
+          <div class="hero-proof">
+            <div class="avatar-stack">
+              <div class="avatar" style="background: #4f46e5">JM</div>
+              <div class="avatar" style="background: #0891b2">SR</div>
+              <div class="avatar" style="background: #059669">AT</div>
+              <div class="avatar" style="background: #d97706">PK</div>
+              <div class="avatar" style="background: #dc2626">LW</div>
+            </div>
+            <p class="proof-text">Trusted by <strong>35,000+</strong> companies worldwide</p>
+          </div>
+        </div>
+
+        <!-- Animation embed -->
+        <div class="hero-animation-wrap">
+          <style>
+            .hero-animation-wrap {
+              width: 100%;
+              max-width: 1000px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              overflow: visible;
+            }
+            /* ── Animation styles (scoped) ── */
+            .anim-scene {
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              gap: 0;
+              width: 100%;
+              position: relative;
+              overflow: visible;
+            }
+            .anim-labels {
+              flex: 0 0 220px;
+              display: flex;
+              flex-direction: column;
+              gap: 0;
+              position: relative;
+              margin-right: 20px;
+              overflow: visible;
+            }
+            .anim-label-item {
+              opacity: 0;
+              transform: translateX(-12px);
+              animation: animLabelFadeIn 0.5s ease forwards;
+              position: relative;
+              padding-right: 24px;
+            }
+            .anim-label-item:nth-child(1) {
+              animation-delay: 3.2s;
+              margin-bottom: 110px;
+            }
+            .anim-label-item:nth-child(2) {
+              animation-delay: 3.4s;
+            }
+            .anim-label-item::after {
+              content: '';
+              position: absolute;
+              right: 0;
+              top: 50%;
+              width: 20px;
+              height: 1px;
+              border-top: 1.5px dotted rgba(100, 120, 160, 0.5);
+            }
+            .anim-label-title {
+              font-weight: 700;
+              font-size: 13px;
+              color: var(--zi-dark);
+              margin-bottom: 3px;
+            }
+            .anim-label-desc {
+              font-size: 12px;
+              color: var(--zi-muted);
+              line-height: 1.45;
+            }
+            .anim-stack-scene {
+              flex: 0 0 auto;
+              position: relative;
+              width: 320px;
+              height: 360px;
+              display: flex;
+              align-items: center;
+              justify-content: center;
+              overflow: visible;
+            }
+            .anim-stack-iso {
+              position: relative;
+              width: 210px;
+              height: 210px;
+              transform: rotateX(55deg) rotateZ(-45deg);
+              transform-style: preserve-3d;
+            }
+            .anim-layer {
+              position: absolute;
+              width: 210px;
+              height: 210px;
+              border-radius: 24px;
+              display: grid;
+              grid-template-columns: 1fr 1fr;
+              grid-template-rows: 1fr 1fr;
+              gap: 0;
+              align-items: center;
+              justify-items: center;
+              padding: 22px;
+              opacity: 0;
+            }
+            .anim-label-right {
+              opacity: 0;
+              transform: translateX(12px);
+              animation: animLabelFadeInRight 0.5s ease 3.6s forwards;
+              position: absolute;
+              right: -170px;
+              bottom: 80px;
+              width: 155px;
+              padding-left: 24px;
+            }
+            .anim-label-right::before {
+              content: '';
+              position: absolute;
+              left: 0;
+              top: 50%;
+              width: 20px;
+              height: 1px;
+              border-top: 1.5px dotted rgba(100, 120, 160, 0.5);
+            }
+            @keyframes animLabelFadeInRight {
+              to {
+                opacity: 1;
+                transform: translateX(0);
+              }
+            }
+            .anim-layer-blue {
+              --anim-rest-y: 60px;
+              animation: animDropLayer 1s cubic-bezier(0.34, 1.56, 0.64, 1) 0.4s forwards;
+            }
+            .anim-layer-purple {
+              --anim-rest-y: -10px;
+              animation: animDropLayer 1s cubic-bezier(0.34, 1.56, 0.64, 1) 1.1s forwards;
+            }
+            .anim-layer-red {
+              --anim-rest-y: -80px;
+              animation: animDropLayer 1s cubic-bezier(0.34, 1.56, 0.64, 1) 1.8s forwards;
+            }
+            @keyframes animDropLayer {
+              0% {
+                opacity: 0;
+                transform: translateY(calc(var(--anim-rest-y) - 300px));
+              }
+              10% {
+                opacity: 1;
+              }
+              100% {
+                opacity: 1;
+                transform: translateY(var(--anim-rest-y));
+              }
+            }
+            .anim-layer-blue {
+              background: linear-gradient(135deg, rgba(77, 232, 240, 0.45) 0%, rgba(41, 121, 216, 0.55) 100%);
+              backdrop-filter: blur(12px);
+              border: 1px solid rgba(150, 230, 255, 0.35);
+              box-shadow: 0 20px 50px rgba(41, 121, 216, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            }
+            .anim-layer-purple {
+              background: linear-gradient(135deg, rgba(155, 89, 245, 0.45) 0%, rgba(107, 47, 216, 0.55) 100%);
+              backdrop-filter: blur(12px);
+              border: 1px solid rgba(200, 160, 255, 0.3);
+              box-shadow: 0 20px 50px rgba(107, 47, 216, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            }
+            .anim-layer-red {
+              background: linear-gradient(
+                135deg,
+                rgba(255, 107, 107, 0.5) 0%,
+                rgba(224, 60, 122, 0.55) 60%,
+                rgba(201, 48, 112, 0.6) 100%
+              );
+              backdrop-filter: blur(12px);
+              border: 1px solid rgba(255, 160, 160, 0.35);
+              box-shadow: 0 20px 50px rgba(224, 60, 122, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.4);
+            }
+            .anim-layer::before {
+              content: '';
+              position: absolute;
+              bottom: -14px;
+              left: 0;
+              right: 0;
+              height: 14px;
+              border-radius: 0 0 24px 24px;
+              filter: brightness(0.6);
+              background: inherit;
+            }
+            .anim-layer::after {
+              content: '';
+              position: absolute;
+              top: 0;
+              right: -14px;
+              width: 14px;
+              height: 100%;
+              border-radius: 0 24px 24px 0;
+              filter: brightness(0.75);
+              background: inherit;
+            }
+            .anim-icon {
+              width: 40px;
+              height: 40px;
+              transform: rotateX(-55deg) rotateZ(45deg);
+              opacity: 0.92;
+            }
+            .anim-chart-pattern {
+              grid-column: 1 / -1;
+              grid-row: 1 / -1;
+              width: 100%;
+              height: 100%;
+              transform: rotateX(-55deg) rotateZ(45deg);
+              opacity: 0.85;
+              display: flex;
+              align-items: flex-end;
+              justify-content: space-around;
+              padding: 14px 18px 14px;
+            }
+            .anim-bar {
+              width: 13px;
+              border-radius: 3px 3px 0 0;
+              background: rgba(255, 255, 255, 0.85);
+            }
+            .anim-line-chart {
+              position: absolute;
+              bottom: 28px;
+              left: 18px;
+              right: 18px;
+              height: 56px;
+            }
+            @keyframes animLabelFadeIn {
+              to {
+                opacity: 1;
+                transform: translateX(0);
+              }
+            }
+          </style>
+          <div class="anim-scene">
+            <!-- Left labels -->
+            <div class="anim-labels">
+              <div class="anim-label-item">
+                <div class="anim-label-title">Foundational Data</div>
+                <div class="anim-label-desc">Company data, contact data, firmographics, technographics</div>
+              </div>
+              <div class="anim-label-item">
+                <div class="anim-label-title">Intent Data</div>
+                <div class="anim-label-desc">Intent data, engagement data, buying signals, conversations</div>
+              </div>
+            </div>
+            <!-- Isometric stack -->
+            <div class="anim-stack-scene">
+              <div class="anim-stack-iso">
+                <!-- Blue layer -->
+                <div class="anim-layer anim-layer-blue">
+                  <div class="anim-chart-pattern">
+                    <div style="display: flex; align-items: flex-end; gap: 6px; height: 100%">
+                      <div class="anim-bar" style="height: 35%"></div>
+                      <div class="anim-bar" style="height: 60%"></div>
+                      <div class="anim-bar" style="height: 45%"></div>
+                      <div class="anim-bar" style="height: 80%"></div>
+                      <div class="anim-bar" style="height: 55%"></div>
+                      <div class="anim-bar" style="height: 70%"></div>
+                      <div class="anim-bar" style="height: 90%"></div>
+                      <div class="anim-bar" style="height: 65%"></div>
+                    </div>
+                    <svg class="anim-line-chart" viewBox="0 0 160 60" fill="none">
+                      <polyline
+                        points="0,50 20,38 40,42 60,28 80,32 100,18 120,22 140,10 160,14"
+                        stroke="rgba(255,255,255,0.6)"
+                        stroke-width="2"
+                        fill="none"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                      <circle cx="160" cy="14" r="3.5" fill="rgba(255,255,255,0.9)" />
+                    </svg>
+                  </div>
+                </div>
+                <!-- Purple layer -->
+                <div class="anim-layer anim-layer-purple">
+                  <svg class="anim-icon" viewBox="0 0 42 42" fill="none">
+                    <circle cx="21" cy="13" r="7" stroke="white" stroke-width="2.5" />
+                    <path
+                      d="M7 36c0-7.732 6.268-14 14-14s14 6.268 14 14"
+                      stroke="white"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <svg class="anim-icon" viewBox="0 0 42 42" fill="none">
+                    <path d="M16 26l10-10" stroke="white" stroke-width="2.5" stroke-linecap="round" />
+                    <path
+                      d="M13 22.5l-2.5 2.5a5 5 0 007.07 7.07l2.5-2.5"
+                      stroke="white"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                    <path
+                      d="M22 13.5l2.5-2.5a5 5 0 017.07 7.07L29 20.5"
+                      stroke="white"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  <svg class="anim-icon" viewBox="0 0 42 42" fill="none">
+                    <circle cx="21" cy="32" r="2.5" fill="white" />
+                    <path d="M14.5 25.5a9 9 0 0113 0" stroke="white" stroke-width="2.5" stroke-linecap="round" />
+                    <path d="M9 20a16 16 0 0124 0" stroke="white" stroke-width="2.5" stroke-linecap="round" />
+                    <path d="M4 14.5a23 23 0 0134 0" stroke="white" stroke-width="2.5" stroke-linecap="round" />
+                  </svg>
+                  <svg class="anim-icon" viewBox="0 0 42 42" fill="none">
+                    <path d="M21 7l14 14-14 14L7 21z" stroke="white" stroke-width="2.5" stroke-linejoin="round" />
+                    <path d="M7 21h28M21 7l-7 14 7 14 7-14z" stroke="white" stroke-width="1.5" stroke-opacity="0.5" />
+                  </svg>
+                </div>
+                <!-- Red layer -->
+                <div class="anim-layer anim-layer-red">
+                  <svg class="anim-icon" viewBox="0 0 42 42" fill="none">
+                    <rect x="7" y="7" width="28" height="28" rx="3" stroke="white" stroke-width="2.5" />
+                    <line x1="7" y1="17" x2="35" y2="17" stroke="white" stroke-width="2" />
+                    <line x1="7" y1="27" x2="35" y2="27" stroke="white" stroke-width="2" />
+                    <line x1="18" y1="7" x2="18" y2="35" stroke="white" stroke-width="2" />
+                    <line x1="28" y1="7" x2="28" y2="35" stroke="white" stroke-width="2" />
+                  </svg>
+                  <svg class="anim-icon" viewBox="0 0 42 42" fill="none">
+                    <circle cx="21" cy="21" r="5.5" stroke="white" stroke-width="2.5" />
+                    <path
+                      d="M21 7v4M21 31v4M7 21h4M31 21h4M11.2 11.2l2.83 2.83M27.97 27.97l2.83 2.83M30.8 11.2l-2.83 2.83M14.03 27.97l-2.83 2.83"
+                      stroke="white"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <svg class="anim-icon" viewBox="0 0 42 42" fill="none">
+                    <circle cx="21" cy="13" r="7" stroke="white" stroke-width="2.5" />
+                    <path
+                      d="M7 36c0-7.732 6.268-14 14-14s14 6.268 14 14"
+                      stroke="white"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                    />
+                  </svg>
+                  <svg class="anim-icon" viewBox="0 0 42 42" fill="none">
+                    <path d="M34 21a13 13 0 11-3.5-9" stroke="white" stroke-width="2.5" stroke-linecap="round" />
+                    <path
+                      d="M34 8v8h-8"
+                      stroke="white"
+                      stroke-width="2.5"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                </div>
+              </div>
+              <!-- Context Graph label — right side -->
+              <div class="anim-label-right">
+                <div class="anim-label-title">Context Graph</div>
+                <div class="anim-label-desc">Dynamic data model mapping every deal, signal and activity</div>
+              </div>
+            </div>
+          </div>
+          <!-- /anim-scene -->
+        </div>
+        <!-- /hero-animation-wrap -->
+      </div>
+      <!-- /hero-inner -->
+
+      <!-- Stat bar inside hero card -->
+      <div class="stat-bar">
+        <div class="stat-item">
+          <span class="stat-number">100M+</span>
+          <span class="stat-label">Companies</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">500M+</span>
+          <span class="stat-label">Contacts</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">1B+</span>
+          <span class="stat-label">Buying Signals</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">35,000+</span>
+          <span class="stat-label">Customers worldwide</span>
+        </div>
+      </div>
+    </div>
+    <!-- /hero-wrap -->
+
+    <!-- ═══ LOGO STRIP ════════════════════════════════════ -->
+    <div class="logo-strip">
+      <div class="logo-strip-inner">
+        <p class="logo-strip-title">Trusted by the world's fastest-growing B2B companies</p>
+        <div class="logo-row">
+          <div class="logo-ph" style="width: 88px"></div>
+          <div class="logo-ph" style="width: 110px"></div>
+          <div class="logo-ph" style="width: 76px"></div>
+          <div class="logo-ph" style="width: 130px"></div>
+          <div class="logo-ph" style="width: 64px"></div>
+          <div class="logo-ph" style="width: 100px"></div>
+          <div class="logo-ph" style="width: 150px"></div>
+          <div class="logo-ph" style="width: 88px"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ PILLARS ════════════════════════════════════════ -->
+    <section class="pillars">
+      <div class="pillars-inner">
+        <!-- Pillar 1 — Data Foundation (text left, visual right) -->
+        <div class="pillar-row" style="align-items: start">
+          <div class="pillar-text">
+            <p class="pillar-eyebrow">Data Foundation</p>
+            <h2 class="pillar-h2">Context <strong>over content.</strong></h2>
+            <p class="pillar-body">
+              100M+ companies, 500M+ contacts, and billions of signals mapped into a dynamic data model. Our data isn't
+              static — it's a living graph of relationships between deals, signals, and activities that allows AI to
+              understand buying behavior.
+            </p>
+            <ul class="pillar-bullets">
+              <li>Company &amp; Contact Data with 95%+ accuracy</li>
+              <li>Technographics &amp; firmographics at scale</li>
+              <li>Real-time buying signals from 1B+ sources</li>
+            </ul>
+            <a class="pillar-cta" href="#">Explore the data →</a>
+          </div>
+          <div class="pillar-visual pillar-visual--catalog">
+            <!-- ── Data Catalog Animation ── -->
+            <style>
+              .pillar-visual--catalog {
+                padding: 0;
+                background: transparent;
+                overflow: visible;
+                aspect-ratio: unset;
+                align-items: stretch;
+              }
+              .catalog-embed {
+                width: 100%;
+                background: linear-gradient(160deg, #dde8f8 0%, #eaf0fb 50%, #d8e8f8 100%);
+                border-radius: 20px;
+                padding: 24px 20px;
+                display: flex;
+                flex-direction: column;
+                gap: 10px;
+                box-shadow: 0 8px 40px rgba(30, 50, 100, 0.1);
+              }
+              .ce-row {
+                display: flex;
+                align-items: center;
+                gap: 8px;
+              }
+              .ce-cat {
+                flex: 0 0 130px;
+                height: 56px;
+                border-radius: 28px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-weight: 700;
+                font-size: 12.5px;
+                text-align: center;
+                line-height: 1.25;
+                padding: 0 12px;
+                background: #fff;
+                white-space: nowrap;
+              }
+              .ce-row--company .ce-cat {
+                color: #e03030;
+                border: 2px solid #e03030;
+              }
+              .ce-row--contact .ce-cat {
+                color: #c02090;
+                border: 2px solid #c02090;
+              }
+              .ce-row--signals .ce-cat {
+                color: #8030c8;
+                border: 2px solid #8030c8;
+              }
+              .ce-row--custom .ce-cat {
+                color: #3060e0;
+                border: 2px solid #3060e0;
+              }
+              .ce-row--strategic .ce-cat {
+                color: #203060;
+                border: 2px solid #203060;
+                font-size: 11px;
+                white-space: normal;
+              }
+              .ce-row--ip .ce-cat {
+                color: #1a2848;
+                border: 2px solid #1a2848;
+              }
+              .ce-divider {
+                width: 4px;
+                height: 56px;
+                border-radius: 2px;
+                flex-shrink: 0;
+              }
+              .ce-row--company .ce-divider {
+                background: #e03030;
+              }
+              .ce-row--contact .ce-divider {
+                background: #c02090;
+              }
+              .ce-row--signals .ce-divider {
+                background: #8030c8;
+              }
+              .ce-row--custom .ce-divider {
+                background: #3060e0;
+              }
+              .ce-row--strategic .ce-divider {
+                background: #203060;
+              }
+              .ce-row--ip .ce-divider {
+                background: #1a2848;
+              }
+              .ce-cards {
+                display: flex;
+                gap: 6px;
+                flex: 1;
+                flex-wrap: nowrap;
+                overflow: hidden;
+              }
+              .ce-card {
+                background: #fff;
+                border-radius: 10px;
+                padding: 8px 8px 10px;
+                flex: 1 1 0;
+                min-width: 0;
+                min-height: 72px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: space-between;
+                text-align: center;
+                box-shadow: 0 1px 4px rgba(30, 50, 100, 0.08), 0 0 0 1px rgba(30, 50, 100, 0.06);
+                transform-origin: center center;
+                will-change: transform;
+                backface-visibility: hidden;
+              }
+              .ce-card-label {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+                font-size: 10px;
+                font-weight: 600;
+                color: #1a2848;
+                line-height: 1.3;
+              }
+              .ce-card-icon {
+                font-size: 18px;
+                margin-top: 4px;
+                line-height: 1;
+              }
+              .ce-stat {
+                flex: 0 0 100px;
+                padding-left: 10px;
+              }
+              .ce-stat-number {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+                font-size: 22px;
+                font-weight: 800;
+                color: #1a2848;
+                line-height: 1;
+              }
+              .ce-stat-label {
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+                font-size: 11px;
+                font-weight: 500;
+                color: #1a2848;
+                margin-top: 2px;
+                line-height: 1.3;
+              }
+              @keyframes ceCardFlip {
+                0% {
+                  transform: rotateY(0deg) scale(1);
+                  box-shadow: 0 1px 4px rgba(30, 50, 100, 0.08), 0 0 0 1px rgba(30, 50, 100, 0.06);
+                }
+                30% {
+                  transform: rotateY(90deg) scale(1.04);
+                  box-shadow: 0 8px 24px rgba(30, 50, 100, 0.18);
+                }
+                60% {
+                  transform: rotateY(-10deg) scale(1.03);
+                  box-shadow: 0 6px 18px rgba(30, 50, 100, 0.14);
+                }
+                80% {
+                  transform: rotateY(5deg) scale(1.01);
+                }
+                100% {
+                  transform: rotateY(0deg) scale(1);
+                  box-shadow: 0 1px 4px rgba(30, 50, 100, 0.08), 0 0 0 1px rgba(30, 50, 100, 0.06);
+                }
+              }
+              .ce-card.ce-flipping {
+                animation: ceCardFlip 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+              }
+            </style>
+
+            <div class="catalog-embed" id="catalogEmbed">
+              <!-- Row 1: Company Data -->
+              <div class="ce-row ce-row--company">
+                <div class="ce-cat">Company Data</div>
+                <div class="ce-divider"></div>
+                <div class="ce-cards">
+                  <div class="ce-card">
+                    <span class="ce-card-label">Firmographics</span><span class="ce-card-icon">🏢</span>
+                  </div>
+                  <div class="ce-card">
+                    <span class="ce-card-label">Techno&shy;graphics</span><span class="ce-card-icon">⚙️</span>
+                  </div>
+                  <div class="ce-card">
+                    <span class="ce-card-label">International</span><span class="ce-card-icon">🌐</span>
+                  </div>
+                  <div class="ce-card">
+                    <span class="ce-card-label">Hierarchy</span><span class="ce-card-icon">🗂️</span>
+                  </div>
+                  <div class="ce-card">
+                    <span class="ce-card-label">Advanced Attributes</span><span class="ce-card-icon">🔍</span>
+                  </div>
+                </div>
+                <div class="ce-stat">
+                  <div class="ce-stat-number">250M+</div>
+                  <div class="ce-stat-label">Company Records</div>
+                </div>
+              </div>
+              <!-- Row 2: Contact Data -->
+              <div class="ce-row ce-row--contact">
+                <div class="ce-cat">Contact Data</div>
+                <div class="ce-divider"></div>
+                <div class="ce-cards">
+                  <div class="ce-card">
+                    <span class="ce-card-label">Current Role + Contact Info</span><span class="ce-card-icon">👥</span>
+                  </div>
+                  <div class="ce-card">
+                    <span class="ce-card-label">Education History</span><span class="ce-card-icon">🎓</span>
+                  </div>
+                  <div class="ce-card">
+                    <span class="ce-card-label">Job History</span><span class="ce-card-icon">💼</span>
+                  </div>
+                  <div class="ce-card">
+                    <span class="ce-card-label">Mobile Phone Numbers</span><span class="ce-card-icon">📱</span>
+                  </div>
+                  <div class="ce-card">
+                    <span class="ce-card-label">Board Members</span><span class="ce-card-icon">👤</span>
+                  </div>
+                  <div class="ce-card">
+                    <span class="ce-card-label">Likely-to-Listen</span><span class="ce-card-icon">⭐</span>
+                  </div>
+                </div>
+                <div class="ce-stat">
+                  <div class="ce-stat-number">500M+</div>
+                  <div class="ce-stat-label">Contact Records</div>
+                </div>
+              </div>
+              <!-- Row 3: Signals Data -->
+              <div class="ce-row ce-row--signals">
+                <div class="ce-cat">Signals Data</div>
+                <div class="ce-divider"></div>
+                <div class="ce-cards">
+                  <div class="ce-card">
+                    <span class="ce-card-label">Intent Activity</span><span class="ce-card-icon">🎯</span>
+                  </div>
+                  <div class="ce-card">
+                    <span class="ce-card-label">Scoops &amp; News</span><span class="ce-card-icon">📰</span>
+                  </div>
+                  <div class="ce-card">
+                    <span class="ce-card-label">Champion Movement</span><span class="ce-card-icon">🔄</span>
+                  </div>
+                  <div class="ce-card">
+                    <span class="ce-card-label">Earnings</span><span class="ce-card-icon">📈</span>
+                  </div>
+                  <div class="ce-card">
+                    <span class="ce-card-label">Call Transcripts</span><span class="ce-card-icon">🎙️</span>
+                  </div>
+                  <div class="ce-card">
+                    <span class="ce-card-label">Funding</span><span class="ce-card-icon">🏦</span>
+                  </div>
+                </div>
+                <div class="ce-stat">
+                  <div class="ce-stat-number">Billions</div>
+                  <div class="ce-stat-label">Of Signals</div>
+                </div>
+              </div>
+              <!-- Row 4: Custom Data -->
+              <div class="ce-row ce-row--custom">
+                <div class="ce-cat">Custom Data</div>
+                <div class="ce-divider"></div>
+                <div class="ce-cards">
+                  <div class="ce-card">
+                    <span class="ce-card-label">Target Persona Density</span><span class="ce-card-icon">🔎</span>
+                  </div>
+                  <div class="ce-card">
+                    <span class="ce-card-label">Tech Install</span><span class="ce-card-icon">☁️</span>
+                  </div>
+                  <div class="ce-card">
+                    <span class="ce-card-label">Employer Alumni</span><span class="ce-card-icon">📋</span>
+                  </div>
+                  <div class="ce-card">
+                    <span class="ce-card-label">Custom Flags</span><span class="ce-card-icon">🚩</span>
+                  </div>
+                  <div class="ce-card">
+                    <span class="ce-card-label">Models and Scores</span><span class="ce-card-icon">✨</span>
+                  </div>
+                  <div class="ce-card">
+                    <span class="ce-card-label">AI Insights Cube</span><span class="ce-card-icon">💠</span>
+                  </div>
+                </div>
+                <div class="ce-stat">
+                  <div class="ce-stat-number">200M+</div>
+                  <div class="ce-stat-label">IP Address Records</div>
+                </div>
+              </div>
+              <!-- Row 5: Strategic Support -->
+              <div class="ce-row ce-row--strategic">
+                <div class="ce-cat">Strategic Support</div>
+                <div class="ce-divider"></div>
+                <div class="ce-cards">
+                  <div class="ce-card">
+                    <span class="ce-card-label">GTM Playbooks</span><span class="ce-card-icon">📒</span>
+                  </div>
+                  <div class="ce-card">
+                    <span class="ce-card-label">GTM Intelligence</span><span class="ce-card-icon">🤖</span>
+                  </div>
+                  <div class="ce-card">
+                    <span class="ce-card-label">GTM Engagement</span><span class="ce-card-icon">📊</span>
+                  </div>
+                  <div class="ce-card">
+                    <span class="ce-card-label">GTM Orchestration</span><span class="ce-card-icon">🔀</span>
+                  </div>
+                </div>
+                <div class="ce-stat">
+                  <div class="ce-stat-number" style="font-size: 18px">Tailored</div>
+                  <div class="ce-stat-label">By Use Case</div>
+                </div>
+              </div>
+              <!-- Row 6: IP Graph Data -->
+              <div class="ce-row ce-row--ip">
+                <div class="ce-cat">IP Graph Data</div>
+                <div class="ce-divider"></div>
+                <div class="ce-cards">
+                  <div class="ce-card">
+                    <span class="ce-card-label">IP to Company Matching</span><span class="ce-card-icon">🔗</span>
+                  </div>
+                </div>
+                <div class="ce-stat"></div>
+              </div>
+            </div>
+
+            <script>
+              (function () {
+                var embed = document.getElementById('catalogEmbed');
+                var rows = Array.from(embed.querySelectorAll('.ce-row'));
+
+                function buildSequence() {
+                  var seq = [];
+                  var rowDelay = 0;
+                  rows.forEach(function (row) {
+                    var cards = Array.from(row.querySelectorAll('.ce-card'));
+                    cards.forEach(function (card, i) {
+                      seq.push({ card: card, delay: rowDelay + i * 160 });
+                    });
+                    rowDelay += 420 + cards.length * 160;
+                  });
+                  return seq;
+                }
+
+                function run() {
+                  var seq = buildSequence();
+                  var total = seq[seq.length - 1].delay + 800 + 2000;
+                  seq.forEach(function (item) {
+                    setTimeout(function () {
+                      item.card.classList.add('ce-flipping');
+                      setTimeout(function () {
+                        item.card.classList.remove('ce-flipping');
+                      }, 850);
+                    }, item.delay);
+                  });
+                  setTimeout(run, total);
+                }
+
+                var _ceStarted = false;
+                new IntersectionObserver(
+                  function (entries, obs) {
+                    if (entries[0].isIntersecting && !_ceStarted) {
+                      _ceStarted = true;
+                      obs.disconnect();
+                      setTimeout(run, 300);
+                    }
+                  },
+                  { threshold: 0.3 },
+                ).observe(document.getElementById('catalogEmbed'));
+              })();
+            </script>
+          </div>
+        </div>
+
+        <!-- Pillar 2 — Models & Agents (text right, visual left) -->
+        <div class="pillar-row reverse">
+          <div class="pillar-text">
+            <p class="pillar-eyebrow">Models &amp; Agents</p>
+            <h2 class="pillar-h2">Intelligence <strong>that learns.</strong></h2>
+            <p class="pillar-body">
+              Proprietary models and AI agents that learn from every GTM interaction to recommend the next best action.
+              The reasoning layer — the AI that processes the context graph to provide real business insights.
+            </p>
+            <ul class="pillar-bullets">
+              <li>Intent scoring across 4,000+ topics</li>
+              <li>AI agents that automate research &amp; outreach</li>
+              <li>Next best action recommendations in real time</li>
+            </ul>
+            <a class="pillar-cta" href="#">Meet the agents →</a>
+          </div>
+          <div class="pillar-visual pillar-visual--cg">
+            <!-- ── Context Graph Animation ── -->
+            <style>
+              .pillar-visual--cg {
+                padding: 0;
+                background: #f8f9fc;
+                overflow: hidden;
+                aspect-ratio: unset;
+                align-items: stretch;
+                min-height: 420px;
+              }
+              .cg-scene {
+                position: relative;
+                width: 100%;
+                height: 100%;
+                min-height: 420px;
+              }
+              .cg-bullets {
+                position: absolute;
+                left: 16px;
+                top: 40px;
+                width: 160px;
+                display: flex;
+                flex-direction: column;
+                gap: 16px;
+                opacity: 0;
+              }
+              .cg-bullet {
+                display: flex;
+                align-items: flex-start;
+                gap: 8px;
+                font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+                font-size: 11px;
+                color: #334;
+                line-height: 1.45;
+              }
+              .cg-bullet-icon {
+                flex-shrink: 0;
+                width: 17px;
+                height: 17px;
+                background: #2563eb;
+                border-radius: 50%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                margin-top: 1px;
+              }
+              .cg-bullet-icon svg {
+                width: 9px;
+                height: 9px;
+              }
+              .cg-bullet b {
+                color: #111;
+              }
+              #cg-diagram {
+                position: absolute;
+                left: 150px;
+                top: 0;
+                width: calc(100% - 150px);
+                height: 100%;
+              }
+              .cg-ll {
+                font-size: 13px;
+                font-weight: 700;
+                fill: #111827;
+                opacity: 0;
+              }
+              .cg-sl {
+                font-size: 11px;
+                font-weight: 500;
+                fill: #c0392b;
+                opacity: 0;
+              }
+              .cg-slb {
+                font-size: 11px;
+                font-weight: 500;
+                fill: #2563eb;
+                opacity: 0;
+              }
+              .cg-si {
+                opacity: 0;
+              }
+              .cg-sll {
+                font-size: 9.5px;
+                fill: #334;
+                text-anchor: middle;
+                opacity: 0;
+              }
+              .cg-cn {
+                opacity: 0;
+              }
+              .cg-cl {
+                opacity: 0;
+                stroke: #93c5fd;
+                stroke-width: 1.5;
+                fill: none;
+              }
+              .cg-bgn {
+                opacity: 0;
+              }
+              .cg-ap {
+                fill: none;
+                stroke: #60a5fa;
+                stroke-width: 2;
+                stroke-linecap: round;
+                opacity: 0;
+                stroke-dasharray: 200;
+                stroke-dashoffset: 200;
+              }
+              .cg-apr {
+                fill: none;
+                stroke: #ef4444;
+                stroke-width: 2.5;
+                stroke-linecap: round;
+                opacity: 0;
+                stroke-dasharray: 200;
+                stroke-dashoffset: 200;
+              }
+              .cg-ci {
+                opacity: 0;
+              }
+              .cg-cg {
+                opacity: 0;
+              }
+              .cg-hn {
+                opacity: 0;
+              }
+              .cg-hl {
+                opacity: 0;
+                stroke: #ef4444;
+                stroke-width: 1.5;
+                fill: none;
+              }
+            </style>
+
+            <div class="cg-scene">
+              <div class="cg-bullets" id="cg-bullets">
+                <div class="cg-bullet">
+                  <div class="cg-bullet-icon">
+                    <svg viewBox="0 0 12 12" fill="none">
+                      <polyline
+                        points="2,6 5,9 10,3"
+                        stroke="white"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </div>
+                  <div><b>Entities</b> — companies, buyers, opportunities.</div>
+                </div>
+                <div class="cg-bullet">
+                  <div class="cg-bullet-icon">
+                    <svg viewBox="0 0 12 12" fill="none">
+                      <polyline
+                        points="2,6 5,9 10,3"
+                        stroke="white"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </div>
+                  <div><b>Relationships</b> — how accounts, contacts, and signals connect.</div>
+                </div>
+                <div class="cg-bullet">
+                  <div class="cg-bullet-icon">
+                    <svg viewBox="0 0 12 12" fill="none">
+                      <polyline
+                        points="2,6 5,9 10,3"
+                        stroke="white"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </div>
+                  <div><b>Patterns</b> — insights from conversations and activity.</div>
+                </div>
+              </div>
+
+              <svg
+                id="cg-diagram"
+                viewBox="0 0 560 480"
+                xmlns="http://www.w3.org/2000/svg"
+                preserveAspectRatio="xMidYMid meet"
+              >
+                <defs>
+                  <filter id="cg-blueGlow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="4" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                  <filter id="cg-redGlow" x="-50%" y="-50%" width="200%" height="200%">
+                    <feGaussianBlur stdDeviation="5" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                  <filter id="cg-softGlow" x="-80%" y="-80%" width="260%" height="260%">
+                    <feGaussianBlur stdDeviation="10" result="blur" />
+                    <feMerge>
+                      <feMergeNode in="blur" />
+                      <feMergeNode in="SourceGraphic" />
+                    </feMerge>
+                  </filter>
+                  <marker id="cg-arrowBlue" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+                    <polygon points="0 0, 7 3.5, 0 7" fill="#60a5fa" />
+                  </marker>
+                  <marker id="cg-arrowRed" markerWidth="7" markerHeight="7" refX="5" refY="3.5" orient="auto">
+                    <polygon points="0 0, 7 3.5, 0 7" fill="#ef4444" />
+                  </marker>
+                </defs>
+
+                <!-- Layer labels -->
+                <text class="cg-ll" id="cg-lbl-signals" x="0" y="450" font-size="12" font-weight="700">
+                  Signals &amp;
+                </text>
+                <text class="cg-ll" id="cg-lbl-signals2" x="0" y="463" font-size="12" font-weight="700">
+                  Activities
+                </text>
+
+                <!-- Signal icons -->
+                <g class="cg-si" id="cg-sig-email" transform="translate(100,424)">
+                  <circle r="18" fill="#1e3a6e" />
+                  <rect x="-8" y="-5.5" width="16" height="11" rx="2" fill="none" stroke="white" stroke-width="1.3" />
+                  <polyline points="-8,-5.5 0,1.5 8,-5.5" fill="none" stroke="white" stroke-width="1.3" />
+                </g>
+                <text class="cg-sll" id="cg-sig-email-lbl" x="100" y="450">Email</text>
+                <g class="cg-si" id="cg-sig-call" transform="translate(165,424)">
+                  <circle r="18" fill="#1e3a6e" />
+                  <path
+                    d="M-6,4.5 C-6,1.5 -4,-1 -2,-2.5 L0,-4 C1,-4.5 2.5,-4.5 3,-4 L4.5,-1 C5,0 4.5,1.5 4,2.5 L2.5,4 C1.5,4 0,4 -1.5,3 L-3,2.5 C-4.5,1.5 -6,3 -6,4.5Z"
+                    fill="white"
+                  />
+                </g>
+                <text class="cg-sll" id="cg-sig-call-lbl" x="165" y="450">Call</text>
+                <g class="cg-si" id="cg-sig-intent" transform="translate(233,424)">
+                  <circle r="18" fill="#1e3a6e" />
+                  <polyline
+                    points="-8,2 -4,2 -1.5,-4 1.5,6 4,-1.5 6.5,2 8,2"
+                    fill="none"
+                    stroke="white"
+                    stroke-width="1.6"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </g>
+                <text class="cg-sll" id="cg-sig-intent-lbl" x="233" y="450">Intent</text>
+                <g class="cg-si" id="cg-sig-web" transform="translate(302,424)">
+                  <circle r="18" fill="#1e3a6e" />
+                  <rect x="-8" y="-6.5" width="16" height="13" rx="2" fill="none" stroke="white" stroke-width="1.3" />
+                  <line x1="-8" y1="-1.5" x2="8" y2="-1.5" stroke="white" stroke-width="0.9" />
+                  <circle cx="5" cy="-4" r="1.2" fill="white" />
+                  <circle cx="1.5" cy="-4" r="1.2" fill="white" />
+                </g>
+                <text class="cg-sll" id="cg-sig-web-lbl" x="302" y="450">Web Visit</text>
+                <g class="cg-si" id="cg-sig-news" transform="translate(368,424)">
+                  <circle r="18" fill="#1e3a6e" />
+                  <rect x="-7" y="-6.5" width="14" height="13" rx="2" fill="none" stroke="white" stroke-width="1.3" />
+                  <line x1="-4" y1="-2.5" x2="4" y2="-2.5" stroke="white" stroke-width="1" />
+                  <line x1="-4" y1="0.5" x2="4" y2="0.5" stroke="white" stroke-width="1" />
+                  <line x1="-4" y1="3" x2="2" y2="3" stroke="white" stroke-width="1" />
+                </g>
+                <text class="cg-sll" id="cg-sig-news-lbl" x="368" y="450">News</text>
+
+                <line
+                  id="cg-sig-conn"
+                  x1="100"
+                  y1="424"
+                  x2="368"
+                  y2="424"
+                  stroke="#93c5fd"
+                  stroke-width="1"
+                  stroke-dasharray="4 3"
+                  opacity="0"
+                />
+
+                <!-- Contacts layer -->
+                <text class="cg-ll" id="cg-lbl-contacts" x="0" y="348" font-size="12">Contacts &amp;</text>
+                <text class="cg-ll" id="cg-lbl-contacts2" x="0" y="361" font-size="12">Personas</text>
+                <text class="cg-slb" id="cg-lbl-identity" x="460" y="355">Identity</text>
+                <text class="cg-slb" id="cg-lbl-identity2" x="460" y="367">Resolution</text>
+                <g id="cg-cn-1" class="cg-cn" transform="translate(120,335)">
+                  <circle r="17" fill="#1e3a8a" filter="url(#cg-blueGlow)" />
+                  <circle r="5" cx="0" cy="-3" fill="white" opacity="0.9" />
+                  <path d="M-7,9 C-7,3.5 7,3.5 7,9" fill="white" opacity="0.9" />
+                </g>
+                <g id="cg-cn-2" class="cg-cn" transform="translate(175,330)">
+                  <circle r="17" fill="#1e3a8a" filter="url(#cg-blueGlow)" />
+                  <circle r="5" cx="0" cy="-3" fill="white" opacity="0.9" />
+                  <path d="M-7,9 C-7,3.5 7,3.5 7,9" fill="white" opacity="0.9" />
+                </g>
+                <g id="cg-cn-3" class="cg-cn" transform="translate(233,332)">
+                  <circle r="17" fill="#1e3a8a" filter="url(#cg-blueGlow)" />
+                  <circle r="5" cx="0" cy="-3" fill="white" opacity="0.9" />
+                  <path d="M-7,9 C-7,3.5 7,3.5 7,9" fill="white" opacity="0.9" />
+                </g>
+                <g id="cg-cn-4" class="cg-cn" transform="translate(291,330)">
+                  <circle r="17" fill="#1e3a8a" filter="url(#cg-blueGlow)" />
+                  <circle r="5" cx="0" cy="-3" fill="white" opacity="0.9" />
+                  <path d="M-7,9 C-7,3.5 7,3.5 7,9" fill="white" opacity="0.9" />
+                </g>
+                <g id="cg-cn-5" class="cg-cn" transform="translate(348,335)">
+                  <circle r="17" fill="#1e3a8a" filter="url(#cg-blueGlow)" />
+                  <circle r="5" cx="0" cy="-3" fill="white" opacity="0.9" />
+                  <path d="M-7,9 C-7,3.5 7,3.5 7,9" fill="white" opacity="0.9" />
+                </g>
+                <line id="cg-cl-12" class="cg-cl" x1="137" y1="335" x2="158" y2="330" />
+                <line id="cg-cl-23" class="cg-cl" x1="192" y1="330" x2="216" y2="332" />
+                <line id="cg-cl-34" class="cg-cl" x1="250" y1="332" x2="274" y2="330" />
+                <line id="cg-cl-45" class="cg-cl" x1="308" y1="330" x2="331" y2="335" />
+
+                <!-- Buying Groups -->
+                <text class="cg-ll" id="cg-lbl-bg" x="0" y="252" font-size="13" font-weight="800">Buying Groups</text>
+                <text class="cg-slb" id="cg-lbl-bc" x="460" y="245">Buying</text>
+                <text class="cg-slb" id="cg-lbl-bc2" x="460" y="257">Committee</text>
+                <g id="cg-bg1" class="cg-bgn">
+                  <circle cx="153" cy="237" r="27" fill="rgba(37,99,235,0.08)" stroke="#3b82f6" stroke-width="1" />
+                  <g transform="translate(144,229)">
+                    <circle r="12" fill="#1e3a8a" filter="url(#cg-blueGlow)" />
+                    <circle r="4.5" cx="0" cy="-3.5" fill="white" opacity="0.9" />
+                    <path d="M-6,8 C-6,3 6,3 6,8" fill="white" opacity="0.9" />
+                  </g>
+                  <g transform="translate(163,232)">
+                    <circle r="12" fill="#1e3a8a" filter="url(#cg-blueGlow)" />
+                    <circle r="4.5" cx="0" cy="-3.5" fill="white" opacity="0.9" />
+                    <path d="M-6,8 C-6,3 6,3 6,8" fill="white" opacity="0.9" />
+                  </g>
+                  <g transform="translate(153,249)">
+                    <circle r="12" fill="#1e3a8a" filter="url(#cg-blueGlow)" />
+                    <circle r="4.5" cx="0" cy="-3.5" fill="white" opacity="0.9" />
+                    <path d="M-6,8 C-6,3 6,3 6,8" fill="white" opacity="0.9" />
+                  </g>
+                </g>
+                <g id="cg-bg2" class="cg-bgn">
+                  <circle cx="253" cy="235" r="27" fill="rgba(37,99,235,0.08)" stroke="#3b82f6" stroke-width="1" />
+                  <g transform="translate(244,227)">
+                    <circle r="12" fill="#1e3a8a" filter="url(#cg-blueGlow)" />
+                    <circle r="4.5" cx="0" cy="-3.5" fill="white" opacity="0.9" />
+                    <path d="M-6,8 C-6,3 6,3 6,8" fill="white" opacity="0.9" />
+                  </g>
+                  <g transform="translate(263,230)">
+                    <circle r="12" fill="#1e3a8a" filter="url(#cg-blueGlow)" />
+                    <circle r="4.5" cx="0" cy="-3.5" fill="white" opacity="0.9" />
+                    <path d="M-6,8 C-6,3 6,3 6,8" fill="white" opacity="0.9" />
+                  </g>
+                  <g transform="translate(253,247)">
+                    <circle r="12" fill="#1e3a8a" filter="url(#cg-blueGlow)" />
+                    <circle r="4.5" cx="0" cy="-3.5" fill="white" opacity="0.9" />
+                    <path d="M-6,8 C-6,3 6,3 6,8" fill="white" opacity="0.9" />
+                  </g>
+                </g>
+                <g id="cg-bg3" class="cg-bgn">
+                  <circle cx="354" cy="237" r="27" fill="rgba(37,99,235,0.08)" stroke="#3b82f6" stroke-width="1" />
+                  <g transform="translate(345,229)">
+                    <circle r="12" fill="#1e3a8a" filter="url(#cg-blueGlow)" />
+                    <circle r="4.5" cx="0" cy="-3.5" fill="white" opacity="0.9" />
+                    <path d="M-6,8 C-6,3 6,3 6,8" fill="white" opacity="0.9" />
+                  </g>
+                  <g transform="translate(364,232)">
+                    <circle r="12" fill="#1e3a8a" filter="url(#cg-blueGlow)" />
+                    <circle r="4.5" cx="0" cy="-3.5" fill="white" opacity="0.9" />
+                    <path d="M-6,8 C-6,3 6,3 6,8" fill="white" opacity="0.9" />
+                  </g>
+                  <g transform="translate(354,249)">
+                    <circle r="12" fill="#1e3a8a" filter="url(#cg-blueGlow)" />
+                    <circle r="4.5" cx="0" cy="-3.5" fill="white" opacity="0.9" />
+                    <path d="M-6,8 C-6,3 6,3 6,8" fill="white" opacity="0.9" />
+                  </g>
+                </g>
+
+                <!-- Arrows: signals→contacts -->
+                <path id="cg-arr-s1" class="cg-ap" d="M100,406 L120,354" marker-end="url(#cg-arrowBlue)" />
+                <path id="cg-arr-s2" class="cg-ap" d="M165,406 L175,349" marker-end="url(#cg-arrowBlue)" />
+                <path id="cg-arr-s3" class="cg-ap" d="M233,406 L233,351" marker-end="url(#cg-arrowBlue)" />
+                <path id="cg-arr-s4" class="cg-ap" d="M302,406 L291,349" marker-end="url(#cg-arrowBlue)" />
+                <path id="cg-arr-s5" class="cg-ap" d="M368,406 L348,354" marker-end="url(#cg-arrowBlue)" />
+
+                <!-- Arrows: contacts→buying groups -->
+                <path
+                  id="cg-arr-c1"
+                  class="cg-ap"
+                  d="M128,318 C135,295 144,278 150,264"
+                  marker-end="url(#cg-arrowBlue)"
+                />
+                <path
+                  id="cg-arr-c2"
+                  class="cg-ap"
+                  d="M175,313 C195,288 220,270 248,262"
+                  marker-end="url(#cg-arrowBlue)"
+                />
+                <path
+                  id="cg-arr-c3"
+                  class="cg-ap"
+                  d="M233,315 C243,292 248,274 251,264"
+                  marker-end="url(#cg-arrowBlue)"
+                />
+                <path
+                  id="cg-arr-c4"
+                  class="cg-ap"
+                  d="M291,312 C308,286 333,268 348,262"
+                  marker-end="url(#cg-arrowBlue)"
+                />
+                <path
+                  id="cg-arr-c5"
+                  class="cg-ap"
+                  d="M348,318 C352,294 354,278 355,264"
+                  marker-end="url(#cg-arrowBlue)"
+                />
+
+                <!-- Company Account -->
+                <text
+                  class="cg-ll"
+                  id="cg-lbl-account"
+                  x="190"
+                  y="173"
+                  text-anchor="middle"
+                  font-size="14"
+                  font-weight="800"
+                >
+                  Company
+                </text>
+                <text
+                  class="cg-ll"
+                  id="cg-lbl-account2"
+                  x="190"
+                  y="189"
+                  text-anchor="middle"
+                  font-size="14"
+                  font-weight="800"
+                >
+                  Account
+                </text>
+                <text class="cg-sl" id="cg-lbl-ai" x="380" y="175">Account</text>
+                <text class="cg-sl" id="cg-lbl-ai2" x="380" y="187">Intelligence</text>
+                <g id="cg-company-glow" class="cg-cg">
+                  <circle cx="280" cy="153" r="30" fill="rgba(239,68,68,0.12)" filter="url(#cg-softGlow)" />
+                </g>
+                <g id="cg-company-icon" class="cg-ci" transform="translate(280,153)">
+                  <rect x="-16" y="-20" width="32" height="40" rx="3" fill="#ef4444" />
+                  <rect x="-10" y="-13" width="7" height="7" rx="1" fill="white" opacity="0.8" />
+                  <rect x="3" y="-13" width="7" height="7" rx="1" fill="white" opacity="0.8" />
+                  <rect x="-10" y="-3" width="7" height="7" rx="1" fill="white" opacity="0.8" />
+                  <rect x="3" y="-3" width="7" height="7" rx="1" fill="white" opacity="0.8" />
+                  <rect x="-6" y="8" width="12" height="12" rx="1" fill="white" opacity="0.9" />
+                </g>
+
+                <!-- Arrows: buying groups→company -->
+                <path
+                  id="cg-arr-bg1"
+                  class="cg-apr"
+                  d="M158,210 C195,185 240,168 264,158"
+                  marker-end="url(#cg-arrowRed)"
+                />
+                <path
+                  id="cg-arr-bg2"
+                  class="cg-apr"
+                  d="M253,208 C262,190 268,174 274,164"
+                  marker-end="url(#cg-arrowRed)"
+                />
+                <path
+                  id="cg-arr-bg3"
+                  class="cg-apr"
+                  d="M349,210 C330,185 305,168 293,158"
+                  marker-end="url(#cg-arrowRed)"
+                />
+
+                <!-- Corporate Hierarchy -->
+                <text
+                  class="cg-ll"
+                  id="cg-lbl-hier"
+                  x="395"
+                  y="52"
+                  text-anchor="middle"
+                  font-size="14"
+                  font-weight="800"
+                >
+                  Corporate
+                </text>
+                <text
+                  class="cg-ll"
+                  id="cg-lbl-hier2"
+                  x="395"
+                  y="68"
+                  text-anchor="middle"
+                  font-size="14"
+                  font-weight="800"
+                >
+                  Hierarchy
+                </text>
+                <text class="cg-sl" id="cg-lbl-ms" x="480" y="30">Market Structure</text>
+                <path
+                  id="cg-arr-hier"
+                  class="cg-apr"
+                  d="M284,119 C310,96 355,75 400,60"
+                  marker-end="url(#cg-arrowRed)"
+                />
+
+                <g id="cg-hier-root" class="cg-hn" transform="translate(430,38)">
+                  <circle r="19" fill="#c0392b" filter="url(#cg-redGlow)" />
+                  <rect x="-9" y="-11" width="18" height="22" rx="2" fill="none" stroke="white" stroke-width="1.2" />
+                  <rect x="-5.5" y="-7" width="3.5" height="3.5" rx="0.5" fill="white" opacity="0.8" />
+                  <rect x="2" y="-7" width="3.5" height="3.5" rx="0.5" fill="white" opacity="0.8" />
+                  <rect x="-5.5" y="-0.5" width="3.5" height="3.5" rx="0.5" fill="white" opacity="0.8" />
+                  <rect x="2" y="-0.5" width="3.5" height="3.5" rx="0.5" fill="white" opacity="0.8" />
+                  <rect x="-3" y="6" width="6" height="5" rx="0.5" fill="white" opacity="0.9" />
+                </g>
+                <line id="cg-hl-1" class="cg-hl" x1="430" y1="57" x2="378" y2="82" />
+                <line id="cg-hl-2" class="cg-hl" x1="430" y1="57" x2="413" y2="82" />
+                <line id="cg-hl-3" class="cg-hl" x1="430" y1="57" x2="447" y2="82" />
+                <line id="cg-hl-4" class="cg-hl" x1="430" y1="57" x2="482" y2="82" />
+                <line id="cg-hl-5" class="cg-hl" x1="413" y1="97" x2="397" y2="118" />
+                <line id="cg-hl-6" class="cg-hl" x1="413" y1="97" x2="429" y2="118" />
+                <g id="cg-hier-c1" class="cg-hn" transform="translate(378,90)">
+                  <circle r="14" fill="#1e3a8a" />
+                  <rect x="-6" y="-8" width="12" height="16" rx="1.5" fill="none" stroke="white" stroke-width="1.1" />
+                  <rect x="-3.5" y="-4.5" width="3" height="3" rx="0.5" fill="white" opacity="0.8" />
+                  <rect x="0.5" y="-4.5" width="3" height="3" rx="0.5" fill="white" opacity="0.8" />
+                  <rect x="-2" y="3" width="4" height="4" rx="0.5" fill="white" opacity="0.9" />
+                </g>
+                <g id="cg-hier-c2" class="cg-hn" transform="translate(413,90)">
+                  <circle r="14" fill="#1e3a8a" />
+                  <rect x="-6" y="-8" width="12" height="16" rx="1.5" fill="none" stroke="white" stroke-width="1.1" />
+                  <rect x="-3.5" y="-4.5" width="3" height="3" rx="0.5" fill="white" opacity="0.8" />
+                  <rect x="0.5" y="-4.5" width="3" height="3" rx="0.5" fill="white" opacity="0.8" />
+                  <rect x="-2" y="3" width="4" height="4" rx="0.5" fill="white" opacity="0.9" />
+                </g>
+                <g id="cg-hier-c3" class="cg-hn" transform="translate(447,90)">
+                  <circle r="14" fill="#1e3a8a" />
+                  <rect x="-6" y="-8" width="12" height="16" rx="1.5" fill="none" stroke="white" stroke-width="1.1" />
+                  <rect x="-3.5" y="-4.5" width="3" height="3" rx="0.5" fill="white" opacity="0.8" />
+                  <rect x="0.5" y="-4.5" width="3" height="3" rx="0.5" fill="white" opacity="0.8" />
+                  <rect x="-2" y="3" width="4" height="4" rx="0.5" fill="white" opacity="0.9" />
+                </g>
+                <g id="cg-hier-c4" class="cg-hn" transform="translate(482,90)">
+                  <circle r="14" fill="#1e3a8a" />
+                  <rect x="-6" y="-8" width="12" height="16" rx="1.5" fill="none" stroke="white" stroke-width="1.1" />
+                  <rect x="-3.5" y="-4.5" width="3" height="3" rx="0.5" fill="white" opacity="0.8" />
+                  <rect x="0.5" y="-4.5" width="3" height="3" rx="0.5" fill="white" opacity="0.8" />
+                  <rect x="-2" y="3" width="4" height="4" rx="0.5" fill="white" opacity="0.9" />
+                </g>
+                <g id="cg-hier-d1" class="cg-hn" transform="translate(397,128)">
+                  <circle r="11" fill="#1e3a8a" />
+                  <rect x="-4.5" y="-6" width="9" height="12" rx="1" fill="none" stroke="white" stroke-width="1" />
+                  <rect x="-2" y="2.5" width="4" height="3.5" rx="0.5" fill="white" opacity="0.9" />
+                </g>
+                <g id="cg-hier-d2" class="cg-hn" transform="translate(429,128)">
+                  <circle r="11" fill="#1e3a8a" />
+                  <rect x="-4.5" y="-6" width="9" height="12" rx="1" fill="none" stroke="white" stroke-width="1" />
+                  <rect x="-2" y="2.5" width="4" height="3.5" rx="0.5" fill="white" opacity="0.9" />
+                </g>
+              </svg>
+            </div>
+
+            <script>
+              (function () {
+                function cgShow(id, opts) {
+                  opts = opts || {};
+                  var el = document.getElementById(id);
+                  if (!el) return;
+                  var dur = opts.duration !== undefined ? opts.duration : 400;
+                  var delay = opts.delay || 0;
+                  var opacity = opts.opacity !== undefined ? opts.opacity : 1;
+                  var transform = opts.transform || null;
+                  setTimeout(function () {
+                    el.style.transition =
+                      'opacity ' +
+                      dur +
+                      'ms cubic-bezier(0.4,0,0.2,1)' +
+                      (transform ? ', transform ' + dur + 'ms cubic-bezier(0.4,0,0.2,1)' : '');
+                    el.style.opacity = opacity;
+                    if (transform) el.style.transform = transform;
+                  }, delay);
+                }
+
+                function cgDraw(id, opts) {
+                  opts = opts || {};
+                  var dur = opts.duration !== undefined ? opts.duration : 500;
+                  var delay = opts.delay || 0;
+                  var len = opts.len || 200;
+                  var el = document.getElementById(id);
+                  if (!el) return;
+                  setTimeout(function () {
+                    el.style.opacity = '1';
+                    el.style.transition = 'stroke-dashoffset ' + dur + 'ms cubic-bezier(0.4,0,0.2,1)';
+                    el.style.strokeDasharray = len;
+                    el.style.strokeDashoffset = '0';
+                  }, delay);
+                }
+
+                function cgReset() {
+                  var allEls = document.querySelectorAll(
+                    '#cg-diagram .cg-ll, #cg-diagram .cg-sl, #cg-diagram .cg-slb, #cg-diagram .cg-si, #cg-diagram .cg-sll, #cg-diagram .cg-cn, #cg-diagram .cg-cl, #cg-diagram .cg-bgn, #cg-diagram .cg-ap, #cg-diagram .cg-apr, #cg-diagram .cg-ci, #cg-diagram .cg-cg, #cg-diagram .cg-hn, #cg-diagram .cg-hl',
+                  );
+                  allEls.forEach(function (el) {
+                    el.style.transition = 'none';
+                    el.style.opacity = '0';
+                    el.style.transform = '';
+                  });
+                  document.querySelectorAll('#cg-diagram .cg-ap, #cg-diagram .cg-apr').forEach(function (el) {
+                    el.style.strokeDashoffset = '200';
+                    el.style.strokeDasharray = '200';
+                  });
+                  var conn = document.getElementById('cg-sig-conn');
+                  if (conn) conn.style.opacity = '0';
+                  var bullets = document.getElementById('cg-bullets');
+                  if (bullets) {
+                    bullets.style.opacity = '0';
+                    bullets.style.transform = 'translateX(-10px)';
+                  }
+
+                  // reset scale transforms
+                  ['cg-company-icon', 'cg-hier-root'].forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (el) el.style.transform = 'scale(0.7)';
+                  });
+                  [
+                    'cg-bg1',
+                    'cg-bg2',
+                    'cg-bg3',
+                    'cg-cn-1',
+                    'cg-cn-2',
+                    'cg-cn-3',
+                    'cg-cn-4',
+                    'cg-cn-5',
+                    'cg-hier-c1',
+                    'cg-hier-c2',
+                    'cg-hier-c3',
+                    'cg-hier-c4',
+                    'cg-hier-d1',
+                    'cg-hier-d2',
+                  ].forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (el) {
+                      el.style.opacity = '0';
+                      el.style.transform = 'scale(0.6)';
+                    }
+                  });
+                  ['cg-hier-root'].forEach(function (id) {
+                    var el = document.getElementById(id);
+                    if (el) {
+                      el.style.opacity = '0';
+                      el.style.transform = 'scale(0.6)';
+                    }
+                  });
+                }
+
+                function cgRun() {
+                  cgReset();
+                  var T = {
+                    signals: 200,
+                    sigConn: 700,
+                    arr_s: 900,
+                    contacts: 1700,
+                    contLines: 2100,
+                    lblCont: 2300,
+                    lblId: 2400,
+                    arr_c: 2700,
+                    bg1: 3100,
+                    bg2: 3350,
+                    bg3: 3600,
+                    lblBG: 3700,
+                    lblBC: 3800,
+                    arr_bg: 4000,
+                    companyIcon: 4450,
+                    lblAccount: 4500,
+                    lblAI: 4600,
+                    arrHier: 4900,
+                    hierRoot: 5300,
+                    hierLines1: 5500,
+                    hierChildren: 5600,
+                    hierLines2: 5900,
+                    hierLevel3: 6000,
+                    lblHier: 5300,
+                    lblMS: 6200,
+                    bullets: 6500,
+                    loopAt: 9000,
+                  };
+
+                  cgShow('cg-lbl-signals', { delay: T.signals, duration: 500 });
+                  cgShow('cg-lbl-signals2', { delay: T.signals + 80, duration: 500 });
+                  ['cg-sig-email', 'cg-sig-call', 'cg-sig-intent', 'cg-sig-web', 'cg-sig-news'].forEach(function (
+                    id,
+                    i,
+                  ) {
+                    cgShow(id, { delay: T.signals + i * 120, duration: 400 });
+                  });
+                  [
+                    'cg-sig-email-lbl',
+                    'cg-sig-call-lbl',
+                    'cg-sig-intent-lbl',
+                    'cg-sig-web-lbl',
+                    'cg-sig-news-lbl',
+                  ].forEach(function (id, i) {
+                    cgShow(id, { delay: T.signals + 100 + i * 100, duration: 400 });
+                  });
+                  setTimeout(function () {
+                    var c = document.getElementById('cg-sig-conn');
+                    if (c) {
+                      c.style.transition = 'opacity 400ms ease';
+                      c.style.opacity = '0.5';
+                    }
+                  }, T.sigConn);
+
+                  ['cg-arr-s1', 'cg-arr-s2', 'cg-arr-s3', 'cg-arr-s4', 'cg-arr-s5'].forEach(function (id, i) {
+                    cgDraw(id, { delay: T.arr_s + i * 130, duration: 450, len: 130 });
+                  });
+
+                  ['cg-cn-1', 'cg-cn-2', 'cg-cn-3', 'cg-cn-4', 'cg-cn-5'].forEach(function (id, i) {
+                    var el = document.getElementById(id);
+                    if (!el) return;
+                    el.style.transform = 'scale(0.7)';
+                    setTimeout(function () {
+                      el.style.transition =
+                        'opacity 400ms cubic-bezier(0.4,0,0.2,1), transform 400ms cubic-bezier(0.34,1.56,0.64,1)';
+                      el.style.transform = 'scale(1)';
+                      el.style.opacity = '1';
+                    }, T.contacts + i * 120);
+                  });
+                  ['cg-cl-12', 'cg-cl-23', 'cg-cl-34', 'cg-cl-45'].forEach(function (id, i) {
+                    setTimeout(function () {
+                      var el = document.getElementById(id);
+                      if (!el) return;
+                      el.style.transition = 'opacity 350ms ease';
+                      el.style.opacity = '1';
+                    }, T.contLines + i * 100);
+                  });
+                  cgShow('cg-lbl-contacts', { delay: T.lblCont, duration: 400 });
+                  cgShow('cg-lbl-contacts2', { delay: T.lblCont + 80, duration: 400 });
+                  cgShow('cg-lbl-identity', { delay: T.lblId, duration: 400 });
+                  cgShow('cg-lbl-identity2', { delay: T.lblId + 80, duration: 400 });
+
+                  ['cg-arr-c1', 'cg-arr-c2', 'cg-arr-c3', 'cg-arr-c4', 'cg-arr-c5'].forEach(function (id, i) {
+                    cgDraw(id, { delay: T.arr_c + i * 120, duration: 500, len: 150 });
+                  });
+                  [
+                    ['cg-bg1', T.bg1],
+                    ['cg-bg2', T.bg2],
+                    ['cg-bg3', T.bg3],
+                  ].forEach(function (pair) {
+                    var el = document.getElementById(pair[0]);
+                    if (!el) return;
+                    el.style.transform = 'scale(0.85)';
+                    setTimeout(function () {
+                      el.style.transition =
+                        'opacity 500ms cubic-bezier(0.4,0,0.2,1), transform 500ms cubic-bezier(0.34,1.56,0.64,1)';
+                      el.style.transform = 'scale(1)';
+                      el.style.opacity = '1';
+                    }, pair[1]);
+                  });
+                  cgShow('cg-lbl-bg', { delay: T.lblBG, duration: 400 });
+                  cgShow('cg-lbl-bc', { delay: T.lblBC, duration: 400 });
+                  cgShow('cg-lbl-bc2', { delay: T.lblBC + 80, duration: 400 });
+
+                  ['cg-arr-bg1', 'cg-arr-bg2', 'cg-arr-bg3'].forEach(function (id, i) {
+                    cgDraw(id, { delay: T.arr_bg + i * 180, duration: 550, len: 180 });
+                  });
+                  setTimeout(function () {
+                    var g = document.getElementById('cg-company-glow');
+                    if (g) {
+                      g.style.transition = 'opacity 600ms ease';
+                      g.style.opacity = '1';
+                    }
+                  }, T.companyIcon - 150);
+                  setTimeout(function () {
+                    var ic = document.getElementById('cg-company-icon');
+                    if (!ic) return;
+                    ic.style.transition =
+                      'opacity 500ms cubic-bezier(0.4,0,0.2,1), transform 500ms cubic-bezier(0.34,1.56,0.64,1)';
+                    ic.style.transform = 'scale(1)';
+                    ic.style.opacity = '1';
+                  }, T.companyIcon);
+                  cgShow('cg-lbl-account', { delay: T.lblAccount, duration: 400 });
+                  cgShow('cg-lbl-account2', { delay: T.lblAccount + 80, duration: 400 });
+                  cgShow('cg-lbl-ai', { delay: T.lblAI, duration: 400 });
+                  cgShow('cg-lbl-ai2', { delay: T.lblAI + 80, duration: 400 });
+
+                  cgDraw('cg-arr-hier', { delay: T.arrHier, duration: 600, len: 180 });
+                  cgShow('cg-lbl-hier', { delay: T.lblHier, duration: 450 });
+                  cgShow('cg-lbl-hier2', { delay: T.lblHier + 80, duration: 450 });
+                  setTimeout(function () {
+                    var el = document.getElementById('cg-hier-root');
+                    if (!el) return;
+                    el.style.transition =
+                      'opacity 500ms cubic-bezier(0.4,0,0.2,1), transform 500ms cubic-bezier(0.34,1.56,0.64,1)';
+                    el.style.transform = 'scale(1)';
+                    el.style.opacity = '1';
+                  }, T.hierRoot);
+                  ['cg-hl-1', 'cg-hl-2', 'cg-hl-3', 'cg-hl-4'].forEach(function (id, i) {
+                    setTimeout(function () {
+                      var el = document.getElementById(id);
+                      if (!el) return;
+                      el.style.transition = 'opacity 300ms ease';
+                      el.style.opacity = '1';
+                    }, T.hierLines1 + i * 80);
+                  });
+                  ['cg-hier-c1', 'cg-hier-c2', 'cg-hier-c3', 'cg-hier-c4'].forEach(function (id, i) {
+                    var el = document.getElementById(id);
+                    if (!el) return;
+                    setTimeout(function () {
+                      el.style.transition =
+                        'opacity 400ms cubic-bezier(0.4,0,0.2,1), transform 400ms cubic-bezier(0.34,1.56,0.64,1)';
+                      el.style.transform = 'scale(1)';
+                      el.style.opacity = '1';
+                    }, T.hierChildren + i * 100);
+                  });
+                  ['cg-hl-5', 'cg-hl-6'].forEach(function (id, i) {
+                    setTimeout(function () {
+                      var el = document.getElementById(id);
+                      if (!el) return;
+                      el.style.transition = 'opacity 300ms ease';
+                      el.style.opacity = '1';
+                    }, T.hierLines2 + i * 80);
+                  });
+                  ['cg-hier-d1', 'cg-hier-d2'].forEach(function (id, i) {
+                    var el = document.getElementById(id);
+                    if (!el) return;
+                    setTimeout(function () {
+                      el.style.transition =
+                        'opacity 400ms cubic-bezier(0.4,0,0.2,1), transform 400ms cubic-bezier(0.34,1.56,0.64,1)';
+                      el.style.transform = 'scale(1)';
+                      el.style.opacity = '1';
+                    }, T.hierLevel3 + i * 120);
+                  });
+                  cgShow('cg-lbl-ms', { delay: T.lblMS, duration: 500 });
+
+                  setTimeout(function () {
+                    var b = document.getElementById('cg-bullets');
+                    if (!b) return;
+                    b.style.transition = 'opacity 700ms ease, transform 700ms cubic-bezier(0.4,0,0.2,1)';
+                    b.style.opacity = '1';
+                    b.style.transform = 'translateX(0)';
+                  }, T.bullets);
+
+                  setTimeout(cgRun, T.loopAt);
+                }
+
+                // Init
+                var cgCompanyIcon = document.getElementById('cg-company-icon');
+                var cgHierRoot = document.getElementById('cg-hier-root');
+                if (cgCompanyIcon) cgCompanyIcon.style.transform = 'scale(0.7)';
+                if (cgHierRoot) cgHierRoot.style.transform = 'scale(0.6)';
+                document.getElementById('cg-bullets').style.transform = 'translateX(-10px)';
+
+                var _cgStarted = false;
+                new IntersectionObserver(
+                  function (entries, obs) {
+                    if (entries[0].isIntersecting && !_cgStarted) {
+                      _cgStarted = true;
+                      obs.disconnect();
+                      setTimeout(cgRun, 300);
+                    }
+                  },
+                  { threshold: 0.3 },
+                ).observe(document.getElementById('cg-diagram'));
+              })();
+            </script>
+          </div>
+        </div>
+
+        <!-- Pillar 3 — Activation Everywhere (text left, visual right) -->
+        <div class="pillar-row">
+          <div class="pillar-text">
+            <p class="pillar-eyebrow">Activation Everywhere</p>
+            <h2 class="pillar-h2">Intelligence that <strong>acts.</strong></h2>
+            <p class="pillar-body">
+              The actual tools where the user interacts with the intelligence. From automated plays to in-workflow
+              nudges, ZoomInfo surfaces the right action at the right moment — across every channel your team already
+              works in.
+            </p>
+            <ul class="pillar-bullets">
+              <li>GTM Studio &amp; Workspace</li>
+              <li>In-CRM &amp; In-MAP Actions</li>
+              <li>MCP &amp; API Integrations</li>
+            </ul>
+            <a class="pillar-cta" href="#">See how it activates →</a>
+          </div>
+          <!-- Activation Everywhere diagram -->
+          <div class="pillar-visual pillar-visual--activation">
+            <style>
+              .pillar-visual--activation {
+                padding: 0;
+                background: #f0f2fa;
+                overflow: hidden;
+                aspect-ratio: unset;
+                min-height: 280px;
+                align-items: stretch;
+              }
+              .act-scene {
+                width: 100%;
+                height: 100%;
+                min-height: 280px;
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                justify-content: flex-start;
+                padding: 28px 20px 0;
+                position: relative;
+              }
+              /* top row of cards */
+              .act-cards-row {
+                display: flex;
+                gap: 16px;
+                width: 100%;
+                justify-content: center;
+              }
+              .act-card {
+                background: #fff;
+                border-radius: 16px;
+                box-shadow: 0 2px 12px rgba(30, 50, 120, 0.1);
+                padding: 16px 18px 18px;
+                flex: 1;
+                max-width: 240px;
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+                border: 1px solid rgba(200, 210, 240, 0.6);
+              }
+              .act-pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 6px;
+                background: #2563eb;
+                color: #fff;
+                font-size: 13px;
+                font-weight: 700;
+                padding: 6px 14px;
+                border-radius: 999px;
+                align-self: flex-start;
+              }
+              .act-pill svg {
+                width: 16px;
+                height: 16px;
+                flex-shrink: 0;
+              }
+              .act-logos {
+                display: flex;
+                gap: 8px;
+                flex-wrap: wrap;
+                align-items: center;
+              }
+              .act-logo-item {
+                font-size: 11.5px;
+                font-weight: 700;
+                white-space: nowrap;
+                color: #1e2d5a;
+              }
+              .act-logo-item span {
+                color: #ea1b15;
+              }
+              .act-logo-item .blue {
+                color: #2563eb;
+              }
+              .act-logo-item .plus {
+                color: #2563eb;
+                vertical-align: super;
+                font-size: 9px;
+              }
+              /* AI icons row */
+              .act-ai-icons {
+                display: flex;
+                gap: 6px;
+                align-items: center;
+                flex-wrap: wrap;
+              }
+              .act-agent-pill {
+                font-size: 10px;
+                font-weight: 600;
+                color: #1e2d5a;
+                border: 1.5px solid #c4cad8;
+                border-radius: 8px;
+                padding: 4px 8px;
+                background: #f8f9ff;
+                white-space: nowrap;
+              }
+              /* connector area */
+              .act-connector {
+                width: 100%;
+                position: relative;
+                height: 60px;
+                display: flex;
+                align-items: flex-end;
+                justify-content: center;
+              }
+              .act-connector svg {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                overflow: visible;
+              }
+              /* GTM Intelligence band */
+              .act-band {
+                width: calc(100% + 40px);
+                margin: 0 -20px;
+                background: linear-gradient(135deg, #c0182e 0%, #9b0a20 40%, #7a0038 100%);
+                padding: 14px 28px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+              }
+              .act-band-pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                background: #fff;
+                color: #1e2d5a;
+                font-size: 14px;
+                font-weight: 700;
+                padding: 8px 20px;
+                border-radius: 999px;
+                border: 2px solid rgba(200, 210, 240, 0.5);
+              }
+              .act-band-pill svg {
+                width: 18px;
+                height: 18px;
+              }
+            </style>
+            <div class="act-scene">
+              <div class="act-cards-row">
+                <!-- Applications card -->
+                <div class="act-card">
+                  <div class="act-pill">
+                    <!-- ZI Z logo -->
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <rect x="3" y="3" width="18" height="18" rx="4" fill="white" opacity="0.25" />
+                      <path
+                        d="M7 7h10L7 17h10"
+                        stroke="white"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    Applications
+                  </div>
+                  <div class="act-logos">
+                    <div class="act-logo-item">GTM<span>Workspace</span></div>
+                    <div class="act-logo-item">GTM<span style="color: #2563eb">Studio</span></div>
+                    <div class="act-logo-item">zoominfo Copilot<span class="plus">+</span></div>
+                    <div class="act-logo-item">GTM <span>Marketing</span></div>
+                  </div>
+                </div>
+                <!-- MCP / APIs card -->
+                <div class="act-card">
+                  <div class="act-pill">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <rect x="3" y="3" width="18" height="18" rx="4" fill="white" opacity="0.25" />
+                      <path
+                        d="M7 7h10L7 17h10"
+                        stroke="white"
+                        stroke-width="2.2"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    MCP / APIs
+                  </div>
+                  <div class="act-ai-icons">
+                    <!-- Anthropic asterisk -->
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M12 2l1.8 5.4L19 4l-3.4 4.6L21 12l-5.6.6L17 18l-5-2.8L7 18l1.6-5.4L3 12l5.4-3.4L5 4z"
+                        fill="#c97b4b"
+                        opacity="0.9"
+                      />
+                    </svg>
+                    <!-- OpenAI -->
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                      <circle cx="12" cy="12" r="9" stroke="#333" stroke-width="1.5" fill="none" />
+                      <path
+                        d="M12 3c5 3 5 15 0 18M12 3C7 6 7 18 12 21M3 12h18"
+                        stroke="#333"
+                        stroke-width="1.3"
+                        stroke-linecap="round"
+                      />
+                    </svg>
+                    <!-- Gemini sparkle -->
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                      <path d="M12 2 Q13.5 12 22 12 Q13.5 12 12 22 Q10.5 12 2 12 Q10.5 12 12 2Z" fill="url(#gemGrad)" />
+                      <defs>
+                        <linearGradient id="gemGrad" x1="2" y1="2" x2="22" y2="22">
+                          <stop offset="0%" stop-color="#4285f4" />
+                          <stop offset="100%" stop-color="#ea4335" />
+                        </linearGradient>
+                      </defs>
+                    </svg>
+                    <!-- Salesforce cloud -->
+                    <svg width="26" height="22" viewBox="0 0 32 24" fill="none">
+                      <path
+                        d="M13 7a5 5 0 00-5 5 5 5 0 00.4 2A6 6 0 006 19a6 6 0 006 6h14a5 5 0 001-10 4 4 0 00-4-4 5 5 0 00-10-4z"
+                        fill="#009edb"
+                      />
+                    </svg>
+                    <!-- Zapier -->
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+                      <path
+                        d="M12 2l2.5 7.5H22l-6.5 4.7 2.5 7.5L12 17 5.5 21.7l2.5-7.5L1.5 9.5H9.5z"
+                        fill="#ff4a00"
+                        opacity="0.85"
+                      />
+                    </svg>
+                    <div class="act-agent-pill">Homegrown Bots &amp; Agents</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Dashed arrows + connector -->
+              <div class="act-connector" id="act-connector">
+                <svg
+                  id="act-svg"
+                  viewBox="0 0 500 60"
+                  preserveAspectRatio="none"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <defs>
+                    <marker id="act-arrow" markerWidth="8" markerHeight="8" refX="4" refY="4" orient="auto">
+                      <path
+                        d="M1 1 L7 4 L1 7"
+                        stroke="#ea1b15"
+                        stroke-width="1.5"
+                        fill="none"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </marker>
+                  </defs>
+                  <!-- left arrow: from center-bottom → upper-left card -->
+                  <path
+                    id="act-left-arrow"
+                    d="M 250 55 Q 125 30 125 0"
+                    stroke="#ea1b15"
+                    stroke-width="2"
+                    stroke-dasharray="6 4"
+                    fill="none"
+                    marker-end="url(#act-arrow)"
+                    stroke-dashoffset="100"
+                    style="transition: stroke-dashoffset 0.8s ease"
+                  />
+                  <!-- right arrow: from center-bottom → upper-right card -->
+                  <path
+                    id="act-right-arrow"
+                    d="M 250 55 Q 375 30 375 0"
+                    stroke="#ea1b15"
+                    stroke-width="2"
+                    stroke-dasharray="6 4"
+                    fill="none"
+                    marker-end="url(#act-arrow)"
+                    stroke-dashoffset="100"
+                    style="transition: stroke-dashoffset 0.8s ease"
+                  />
+                </svg>
+              </div>
+
+              <!-- GTM Intelligence band -->
+              <div class="act-band">
+                <div class="act-band-pill">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <rect x="3" y="3" width="18" height="18" rx="4" fill="#ea1b15" />
+                    <path
+                      d="M7 7h10L7 17h10"
+                      stroke="white"
+                      stroke-width="2.2"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                    />
+                  </svg>
+                  GTM Intelligence
+                </div>
+              </div>
+            </div>
+            <script>
+              (function () {
+                function animateArrows() {
+                  var left = document.getElementById('act-left-arrow');
+                  var right = document.getElementById('act-right-arrow');
+                  if (!left || !right) return;
+                  // fade out
+                  left.style.transition = 'opacity 0.4s ease';
+                  right.style.transition = 'opacity 0.4s ease';
+                  left.style.opacity = '0';
+                  right.style.opacity = '0';
+                  setTimeout(function () {
+                    // reset dash with no transition
+                    left.style.transition = 'none';
+                    right.style.transition = 'none';
+                    left.style.strokeDashoffset = '120';
+                    right.style.strokeDashoffset = '120';
+                    left.style.opacity = '1';
+                    right.style.opacity = '1';
+                    setTimeout(function () {
+                      // draw in
+                      left.style.transition = 'stroke-dashoffset 0.9s ease';
+                      right.style.transition = 'stroke-dashoffset 0.9s ease 0.15s';
+                      left.style.strokeDashoffset = '0';
+                      right.style.strokeDashoffset = '0';
+                    }, 50);
+                  }, 450);
+                  setTimeout(animateArrows, 3000);
+                }
+                var _actStarted = false;
+                new IntersectionObserver(
+                  function (entries, obs) {
+                    if (entries[0].isIntersecting && !_actStarted) {
+                      _actStarted = true;
+                      obs.disconnect();
+                      setTimeout(animateArrows, 400);
+                    }
+                  },
+                  { threshold: 0.4 },
+                ).observe(document.getElementById('act-connector'));
+              })();
+            </script>
+          </div>
+        </div>
+      </div>
+      <!-- /pillars-inner -->
+    </section>
+
+    <!-- ═══ INTEGRATION HUB ══════════════════════════════ -->
+    <section class="integration">
+      <div class="integration-inner">
+        <div class="integration-header">
+          <p class="section-label">Integrations</p>
+          <h2 class="section-h2">Integration that <strong>scales with you.</strong></h2>
+          <p class="integration-sub">ZoomInfo fits into your ecosystem — securely, flexibly, and at scale.</p>
+        </div>
+
+        <div class="filter-tabs" id="integration-filter">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="crm">CRM</button>
+          <button class="filter-btn" data-filter="marketing">Marketing</button>
+          <button class="filter-btn" data-filter="data">Data</button>
+        </div>
+
+        <div class="logo-grid" id="integration-grid">
+          <div class="logo-card" data-cat="crm">
+            <div class="logo-card-ph"></div>
+            <span class="logo-card-name">Salesforce</span><span class="logo-card-cat">CRM</span>
+          </div>
+          <div class="logo-card" data-cat="crm">
+            <div class="logo-card-ph"></div>
+            <span class="logo-card-name">HubSpot</span><span class="logo-card-cat">CRM</span>
+          </div>
+          <div class="logo-card" data-cat="marketing">
+            <div class="logo-card-ph"></div>
+            <span class="logo-card-name">Marketo</span><span class="logo-card-cat">Marketing</span>
+          </div>
+          <div class="logo-card" data-cat="data">
+            <div class="logo-card-ph"></div>
+            <span class="logo-card-name">Snowflake</span><span class="logo-card-cat">Data</span>
+          </div>
+          <div class="logo-card" data-cat="crm">
+            <div class="logo-card-ph"></div>
+            <span class="logo-card-name">Outreach</span><span class="logo-card-cat">CRM</span>
+          </div>
+          <div class="logo-card" data-cat="crm">
+            <div class="logo-card-ph"></div>
+            <span class="logo-card-name">Salesloft</span><span class="logo-card-cat">CRM</span>
+          </div>
+          <div class="logo-card" data-cat="data">
+            <div class="logo-card-ph"></div>
+            <span class="logo-card-name">Microsoft</span><span class="logo-card-cat">Data</span>
+          </div>
+          <div class="logo-card" data-cat="marketing">
+            <div class="logo-card-ph"></div>
+            <span class="logo-card-name">Google Ads</span><span class="logo-card-cat">Marketing</span>
+          </div>
+          <div class="logo-card" data-cat="data">
+            <div class="logo-card-ph"></div>
+            <span class="logo-card-name">AWS</span><span class="logo-card-cat">Data</span>
+          </div>
+          <div class="logo-card" data-cat="marketing">
+            <div class="logo-card-ph"></div>
+            <span class="logo-card-name">Slack</span><span class="logo-card-cat">Marketing</span>
+          </div>
+          <div class="logo-card" data-cat="crm">
+            <div class="logo-card-ph"></div>
+            <span class="logo-card-name">Gong</span><span class="logo-card-cat">CRM</span>
+          </div>
+          <div class="logo-card" data-cat="crm">
+            <div class="logo-card-ph"></div>
+            <span class="logo-card-name">Chorus</span><span class="logo-card-cat">CRM</span>
+          </div>
+          <div class="logo-card" data-cat="marketing">
+            <div class="logo-card-ph"></div>
+            <span class="logo-card-name">6sense</span><span class="logo-card-cat">Marketing</span>
+          </div>
+          <div class="logo-card" data-cat="data">
+            <div class="logo-card-ph"></div>
+            <span class="logo-card-name">Bombora</span><span class="logo-card-cat">Data</span>
+          </div>
+          <div class="logo-card" data-cat="data">
+            <div class="logo-card-ph"></div>
+            <span class="logo-card-name">Clearbit</span><span class="logo-card-cat">Data</span>
+          </div>
+        </div>
+
+        <a class="integration-cta" href="#">View all integrations →</a>
+      </div>
+    </section>
+
+    <!-- ═══ PERSONA BLADE ════════════════════════════════ -->
+    <section class="persona-blade">
+      <div class="persona-inner">
+        <div class="persona-header">
+          <p class="section-label" style="color: rgba(234, 27, 21, 0.85)">Persona Based Solution</p>
+          <h2 class="persona-h2">Tailored intelligence for<br /><strong>every GTM role.</strong></h2>
+        </div>
+
+        <div class="persona-tabs-nav" id="persona-tabs-nav">
+          <button class="persona-tab-btn active" data-tab="sales">Sales</button>
+          <button class="persona-tab-btn" data-tab="marketing">Marketing / RevOps</button>
+          <button class="persona-tab-btn" data-tab="engineer">GTM Engineer</button>
+        </div>
+
+        <div class="persona-panels" id="persona-tab-panels">
+          <div class="persona-panel active" data-panel="sales">
+            <div class="persona-panel-text">
+              <p class="persona-eyebrow">For Sales Teams</p>
+              <h3 class="persona-h3">Stop guessing.<br /><strong>Start closing.</strong></h3>
+              <p class="persona-body">
+                Prioritized prospecting based on real-time intent signals — so your reps focus on accounts most likely
+                to buy right now, not next quarter.
+              </p>
+              <a class="persona-cta" href="#">See Sales solutions →</a>
+              <div class="persona-stat-card">
+                <span class="stat-big">2×</span>
+                <span class="stat-desc">More pipeline generated per rep using ZoomInfo intent signals</span>
+              </div>
+            </div>
+            <div class="crosshatch-dark">Sales Workspace UI</div>
+          </div>
+
+          <div class="persona-panel" data-panel="marketing">
+            <div class="persona-panel-text">
+              <p class="persona-eyebrow">For Marketing &amp; RevOps</p>
+              <h3 class="persona-h3">Precision at<br /><strong>scale.</strong></h3>
+              <p class="persona-body">
+                Build dynamic audiences from live data and run ABM campaigns that actually convert. Stop targeting
+                yesterday's data — act on who's in-market today.
+              </p>
+              <a class="persona-cta" href="#">See Marketing solutions →</a>
+              <div class="persona-stat-card">
+                <span class="stat-big">3×</span>
+                <span class="stat-desc">Higher conversion rate with ZoomInfo-powered ABM audiences</span>
+              </div>
+            </div>
+            <div class="crosshatch-dark">Marketing Hub UI</div>
+          </div>
+
+          <div class="persona-panel" data-panel="engineer">
+            <div class="persona-panel-text">
+              <p class="persona-eyebrow">For GTM Engineers</p>
+              <h3 class="persona-h3">Build on<br /><strong>verified intelligence.</strong></h3>
+              <p class="persona-body">
+                Plug ZoomInfo's context graph into your custom AI stack via MCP — no hallucinations, no stale data.
+                Ground your agents in the richest B2B dataset on the planet.
+              </p>
+              <a class="persona-cta" href="#">Explore the API →</a>
+              <div class="persona-stat-card">
+                <span class="stat-big">98%</span>
+                <span class="stat-desc">Data accuracy across company &amp; contact records via API</span>
+              </div>
+            </div>
+            <div class="crosshatch-dark">MCP / API Integration</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ VIDEO BAND ═════════════════════════════════════ -->
+    <div class="video-band">
+      <p>Watch how ZoomInfo accelerates your GTM strategy →</p>
+    </div>
+
+    <!-- ═══ VIDEO HUB ════════════════════════════════════ -->
+    <section class="video-hub">
+      <div class="video-hub-inner">
+        <div class="video-hub-header">
+          <p class="section-label">See It In Action</p>
+          <h2 class="section-h2">See the intelligence layer <strong>in action.</strong></h2>
+          <p class="video-hub-sub">Experience how 35,000+ teams identify opportunities earlier and act faster.</p>
+        </div>
+        <div class="video-cards">
+          <div class="video-card">
+            <div class="video-thumb">
+              <div class="play-btn">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M6 4l12 6-12 6V4z" fill="white" />
+                </svg>
+              </div>
+            </div>
+            <div class="video-info">
+              <p class="video-tag">GTM Studio</p>
+              <p class="video-title">How GTM Studio automates your entire sales motion</p>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="video-thumb">
+              <div class="play-btn">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M6 4l12 6-12 6V4z" fill="white" />
+                </svg>
+              </div>
+            </div>
+            <div class="video-info">
+              <p class="video-tag">GTM Workspace</p>
+              <p class="video-title">AI-powered prospecting in the GTM Workspace</p>
+            </div>
+          </div>
+          <div class="video-card">
+            <div class="video-thumb">
+              <div class="play-btn">
+                <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                  <path d="M6 4l12 6-12 6V4z" fill="white" />
+                </svg>
+              </div>
+            </div>
+            <div class="video-info">
+              <p class="video-tag">MCP &amp; APIs</p>
+              <p class="video-title">Building AI agents grounded in verified B2B data</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TRUST & RECOGNITION ══════════════════════════ -->
+    <section class="trust">
+      <div class="trust-inner">
+        <div class="trust-header">
+          <p class="section-label">Security &amp; Compliance</p>
+          <h2 class="section-h2">Backed by enterprise-grade<br /><strong>security and scale.</strong></h2>
+          <p class="trust-sub">
+            Trust is built on compliance. ZoomInfo meets the highest standards for data privacy and security.
+          </p>
+        </div>
+        <div class="trust-badges">
+          <div class="trust-badge">
+            <div class="badge-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M10 2L3 5v6c0 4.418 3.134 8.166 7 9 3.866-.834 7-4.582 7-9V5L10 2z"
+                  stroke="white"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+                <path
+                  d="M7 10l2 2 4-4"
+                  stroke="white"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <span class="badge-name">ISO 27001</span>
+            <span class="badge-sub">Certified</span>
+          </div>
+          <div class="trust-badge">
+            <div class="badge-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <rect x="3" y="3" width="14" height="14" rx="3" stroke="white" stroke-width="1.5" fill="none" />
+                <path
+                  d="M7 10l2 2 4-4"
+                  stroke="white"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+            </div>
+            <span class="badge-name">SOC 2 Type II</span>
+            <span class="badge-sub">Audited annually</span>
+          </div>
+          <div class="trust-badge">
+            <div class="badge-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <circle cx="10" cy="10" r="7" stroke="white" stroke-width="1.5" fill="none" />
+                <path d="M10 6v4l3 2" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </div>
+            <span class="badge-name">GDPR</span>
+            <span class="badge-sub">Compliant</span>
+          </div>
+          <div class="trust-badge">
+            <div class="badge-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M10 2l2 4 5 1-3.5 3.5 1 5L10 13l-4.5 2.5 1-5L3 7l5-1 2-4z"
+                  stroke="white"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+              </svg>
+            </div>
+            <span class="badge-name">CCPA</span>
+            <span class="badge-sub">Compliant</span>
+          </div>
+          <div class="trust-badge">
+            <div class="badge-icon">
+              <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+                <path
+                  d="M10 2L3 5v6c0 4.418 3.134 8.166 7 9 3.866-.834 7-4.582 7-9V5L10 2z"
+                  stroke="white"
+                  stroke-width="1.5"
+                  fill="none"
+                />
+              </svg>
+            </div>
+            <span class="badge-name">CSA STAR</span>
+            <span class="badge-sub">Level 1</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ TESTIMONIALS ══════════════════════════════════ -->
+    <section class="testimonials">
+      <div class="testimonials-inner">
+        <div class="testimonials-header">
+          <p class="section-label">Customer Stories</p>
+          <h2 class="section-h2">What our customers <strong>say.</strong></h2>
+        </div>
+        <div class="testimonials-carousel">
+          <div class="testimonial-card">
+            <div class="testimonial-logo"></div>
+            <div class="testimonial-stat">3×</div>
+            <div class="testimonial-metric">Pipeline generated</div>
+            <p class="testimonial-quote">
+              "ZoomInfo's intent data completely changed how we prioritize accounts. We now know exactly who's in-market
+              before our competitors do."
+            </p>
+            <div class="testimonial-attr">
+              <span class="attr-name">Sarah Mitchell</span>
+              <span class="attr-title">VP of Sales, TechCorp</span>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-logo"></div>
+            <div class="testimonial-stat">41%</div>
+            <div class="testimonial-metric">Increase in win rate</div>
+            <p class="testimonial-quote">
+              "The context graph gives our reps everything they need in one place. No more juggling 5 tools — just
+              intelligence that's actually actionable."
+            </p>
+            <div class="testimonial-attr">
+              <span class="attr-name">James Rodriguez</span>
+              <span class="attr-title">Director of Revenue Ops, ScaleAI</span>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-logo"></div>
+            <div class="testimonial-stat">2.8×</div>
+            <div class="testimonial-metric">More meetings booked</div>
+            <p class="testimonial-quote">
+              "GTM Studio automated our entire outbound workflow. Our SDRs spend 80% of their time selling instead of
+              researching."
+            </p>
+            <div class="testimonial-attr">
+              <span class="attr-name">Priya Kapoor</span>
+              <span class="attr-title">Head of Demand Gen, CloudBase</span>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-logo"></div>
+            <div class="testimonial-stat">$4M</div>
+            <div class="testimonial-metric">Additional ARR in year 1</div>
+            <p class="testimonial-quote">
+              "We plugged ZoomInfo into our AI stack via MCP and instantly had access to the most accurate B2B data
+              available. Game changer for our agents."
+            </p>
+            <div class="testimonial-attr">
+              <span class="attr-name">Alex Thompson</span>
+              <span class="attr-title">GTM Engineer, RevEngine</span>
+            </div>
+          </div>
+          <div class="testimonial-card">
+            <div class="testimonial-logo"></div>
+            <div class="testimonial-stat">60%</div>
+            <div class="testimonial-metric">Faster time to close</div>
+            <p class="testimonial-quote">
+              "ABM at scale is finally possible. ZoomInfo's live data means our audiences are always current — we're
+              reaching the right people at the right time."
+            </p>
+            <div class="testimonial-attr">
+              <span class="attr-name">Lauren Wei</span>
+              <span class="attr-title">CMO, GrowthPath</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══ FOOTER ════════════════════════════════════════ -->
+    <footer class="footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <div class="footer-logo">
+              <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                <rect width="32" height="32" rx="6" fill="#EA1B15" />
+                <path
+                  d="M8.5 10h15l-9.5 12h9.5"
+                  stroke="#fff"
+                  stroke-width="2.2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span class="footer-logo-text">zoominfo</span>
+            </div>
+            <p class="footer-tagline">The intelligence layer for your go-to-market motion.</p>
+          </div>
+          <div>
+            <p class="footer-col-title">Products</p>
+            <ul class="footer-links">
+              <li><a href="#">GTM Studio</a></li>
+              <li><a href="#">GTM Workspace</a></li>
+              <li><a href="#">MCP &amp; APIs</a></li>
+              <li><a href="#">Data</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-col-title">Solutions</p>
+            <ul class="footer-links">
+              <li><a href="#">Sales</a></li>
+              <li><a href="#">Marketing</a></li>
+              <li><a href="#">RevOps</a></li>
+              <li><a href="#">GTM Engineers</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-col-title">Resources</p>
+            <ul class="footer-links">
+              <li><a href="#">Blog</a></li>
+              <li><a href="#">Case Studies</a></li>
+              <li><a href="#">Documentation</a></li>
+              <li><a href="#">Community</a></li>
+            </ul>
+          </div>
+          <div>
+            <p class="footer-col-title">Company</p>
+            <ul class="footer-links">
+              <li><a href="#">About</a></li>
+              <li><a href="#">Careers</a></li>
+              <li><a href="#">Press</a></li>
+              <li><a href="#">Contact</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span class="footer-legal">© 2026 ZoomInfo Technologies LLC. All rights reserved.</span>
+          <div class="footer-legal-links">
+            <a href="#">Privacy Policy</a>
+            <a href="#">Terms of Service</a>
+            <a href="#">Cookie Settings</a>
+          </div>
+        </div>
+      </div>
+    </footer>
+    <script>
+      // Reusable tab initializer
+      function initTabs(navId, panelsId) {
+        const nav = document.getElementById(navId);
+        const panels = document.getElementById(panelsId);
+        if (!nav || !panels) return;
+        nav.querySelectorAll('.tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const key = btn.dataset.tab;
+            nav.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+            panels.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            const panel = panels.querySelector(`[data-panel="${key}"]`);
+            if (panel) panel.classList.add('active');
+          });
+        });
+      }
+
+      initTabs('product-tabs-nav', 'product-tab-panels');
+
+      // Persona tabs (dark variant)
+      function initPersonaTabs(navId, panelsId) {
+        const nav = document.getElementById(navId);
+        const panels = document.getElementById(panelsId);
+        if (!nav || !panels) return;
+        nav.querySelectorAll('.persona-tab-btn').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const key = btn.dataset.tab;
+            nav.querySelectorAll('.persona-tab-btn').forEach(b => b.classList.remove('active'));
+            panels.querySelectorAll('.persona-panel').forEach(p => p.classList.remove('active'));
+            btn.classList.add('active');
+            const panel = panels.querySelector(`[data-panel="${key}"]`);
+            if (panel) panel.classList.add('active');
+          });
+        });
+      }
+      initPersonaTabs('persona-tabs-nav', 'persona-tab-panels');
+
+      // Integration filter
+      const filterBtns = document.querySelectorAll('#integration-filter .filter-btn');
+      const logoCards = document.querySelectorAll('#integration-grid .logo-card');
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          filterBtns.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          logoCards.forEach(card => {
+            const show = filter === 'all' || card.dataset.cat === filter;
+            card.classList.toggle('hidden', !show);
+          });
+        });
+      });
+    </script>
+  </body>
+</html>
